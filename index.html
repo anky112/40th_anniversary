@@ -1,0 +1,4348 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>40th Ruby Wedding Anniversary | 1986–2026 35mm Film Chronicle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Noto+Serif+JP:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            film: {
+              paper: '#f6f2ea',
+              sheet: '#ffffff',
+              darkroom: '#161514',
+              strip: '#22201e',
+              frame: '#2d2a27',
+              ink: '#1f1d1b',
+              muted: '#6b655e',
+              ruby: '#7a222d',
+              amber: '#b9935a',
+              border: '#e0d8cc'
+            }
+          },
+          fontFamily: {
+            serifJp: ['"Noto Serif JP"', 'serif'],
+            sansJp: ['"Zen Kaku Gothic New"', 'sans-serif'],
+            serifEn: ['"Cormorant Garamond"', 'serif'],
+            monoFilm: ['"Courier Prime"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f6f2ea;
+      color: #1f1d1b;
+      font-family: "Zen Kaku Gothic New", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    .film-grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.03;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.65) 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+    }
+
+    .sprocket-rail {
+      height: 22px;
+      background-color: #161514;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sprocket-holes {
+      width: 100%;
+      height: 11px;
+      background-image: linear-gradient(
+        to right,
+        #f6f2ea 0px,
+        #f6f2ea 13px,
+        transparent 13px,
+        transparent 28px
+      );
+      background-size: 28px 11px;
+      background-repeat: repeat-x;
+      opacity: 0.88;
+      border-radius: 2px;
+    }
+
+    .sprocket-rail-dark .sprocket-holes {
+      background-image: linear-gradient(
+        to right,
+        #2d2a27 0px,
+        #2d2a27 13px,
+        transparent 13px,
+        transparent 28px
+      );
+    }
+
+    .reel-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reel-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .film-still-img {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .film-cover-card:hover .film-still-img {
+      transform: scale(1.035);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .editor-drawer {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editor-drawer.open {
+      transform: translateX(0);
+    }
+    aside.editor-drawer {
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+    }
+    /* 編集パネル内のスクロールが、背後の本番ページに伝わらないようにする */
+    #editorBody {
+      overscroll-behavior: contain;
+    }
+    /* スマホ：編集パネルを画面下に出し、上側で本番ページを見ながらスクロールできるようにする */
+    @media (max-width: 639px) {
+      aside.editor-drawer {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: none;
+        height: 60vh;
+        height: 60dvh;
+        max-height: 60dvh;
+        border-left: 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 1rem 1rem 0 0;
+        transform: translateY(100%);
+      }
+      aside.editor-drawer.open {
+        transform: translateY(0);
+      }
+      body.editing {
+        padding-bottom: 60vh;
+        padding-bottom: 60dvh;
+      }
+      aside .editor-drawer-footer {
+        padding-top: 0.5rem;
+        gap: 0.375rem;
+      }
+    }
+    aside .editor-drawer-footer {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .editor-mini-thumb {
+      width: 64px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #161514;
+      border: 1px solid #e0d8cc;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .editor-mini-thumb img,
+    .editor-mini-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .editor-order-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid #e0d8cc;
+      background-color: #f6f2ea;
+      color: #1f1d1b;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+    }
+    .editor-order-btn:hover:not(:disabled) {
+      background-color: #7a222d;
+      color: #ffffff;
+      border-color: #7a222d;
+    }
+    .editor-order-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .bg-film-darkroom\/96 {
+      background-color: rgba(22, 21, 20, 0.96);
+    }
+    .modal-overlay {
+      background-color: rgba(15, 15, 20, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .bg-film-paper\/92 {
+      background-color: rgba(246, 242, 234, 0.92);
+    }
+    header nav a.nav-active { background-color: #161514 !important; color: #b9935a !important; }
+  
+  </style>
+</head>
+<body class="antialiased selection:bg-film-ruby selection:text-white locked">
+
+  <div class="film-grain-overlay"></div>
+
+  <div id="passcodeGate" role="dialog" aria-modal="true" aria-labelledby="gateHeading" class="fixed inset-0 z-50 flex items-center justify-center bg-film-darkroom/96 backdrop-blur-md p-4 transition-opacity duration-500" style="display: flex;">
+    <div class="w-full max-w-md bg-film-strip border border-white/15 rounded-2xl overflow-hidden shadow-2xl text-film-paper">
+      <div class="sprocket-rail sprocket-rail-dark border-b border-white/10">
+        <div class="sprocket-holes"></div>
+      </div>
+
+      <div class="p-8 sm:p-10 text-center">
+        <div class="inline-flex items-center gap-2 font-monoFilm text-[11px] tracking-[0.25em] text-film-amber uppercase mb-4">
+          <span>35MM FAMILY ARCHIVE</span>
+          <span>•</span>
+          <span>REEL 1986–2026</span>
+        </div>
+
+        <h1 id="gateHeading" class="font-serifEn text-3xl sm:text-4xl tracking-wide text-white mb-1.5">
+          40th Wedding Anniversary
+        </h1>
+        <p class="font-serifJp text-xs sm:text-sm text-film-paper/75 tracking-widest mb-6">
+          結婚40周年記念・家族限定フィルム記録
+        </p>
+
+        <div class="w-12 h-[1px] bg-film-ruby mx-auto mb-6"></div>
+
+        <p class="text-xs sm:text-sm text-film-paper/85 leading-relaxed mb-6">
+          2016年12月の真珠婚から2026年のルビー婚まで、10年間の記憶を収めた家族限定の特設ページです。<br>
+          合言葉（パスコード）を入力してください。
+        </p>
+
+        <form id="passcodeForm" class="space-y-3.5">
+          <input id="passcodeInput" type="password" inputmode="numeric" maxlength="12" placeholder="PASSCODE（例: 1986）" autocomplete="off" class="w-full text-center font-monoFilm tracking-[0.35em] text-lg bg-film-darkroom border border-white/20 focus:border-film-amber rounded-xl py-3.5 px-4 text-white placeholder:text-white/35 placeholder:tracking-normal placeholder:text-xs focus:outline-none transition">
+          <p id="gateError" role="alert" class="text-xs text-rose-300 min-h-[18px]"></p>
+
+          <button type="submit" id="submitPasscodeBtn" class="w-full py-3.5 px-6 rounded-xl bg-film-ruby hover:bg-[#621b24] text-white font-medium tracking-widest text-sm transition cursor-pointer">
+            フィルムを開く
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-col items-center gap-2.5">
+          <p class="font-monoFilm text-[11px] text-white/55">
+            HINT: <span id="hintPasscode" class="text-film-amber">1986</span>
+          </p>
+          <button type="button" id="previewUnlockBtn" class="text-xs text-film-paper/80 hover:text-film-amber underline underline-offset-4 py-1.5 px-3 rounded-lg hover:bg-white/5 transition cursor-pointer">
+            プレビュー確認用にロックを解除する →
+          </button>
+        </div>
+      </div>
+
+      <div class="sprocket-rail sprocket-rail-dark border-t border-white/10">
+        <div class="sprocket-holes"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-300 opacity-0 translate-y-2">
+    <div id="toastText" class="bg-film-darkroom text-film-paper text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-xl border border-film-amber/40"></div>
+  </div>
+
+  <header class="sticky top-0 z-30 bg-film-paper/92 backdrop-blur-md border-b border-film-border">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="px-2 py-0.5 rounded bg-film-darkroom text-film-amber font-monoFilm text-[11px] font-bold tracking-wider">
+          35MM
+        </span>
+        <span id="headerTitle" class="font-serifEn text-base sm:text-lg font-semibold text-film-ink tracking-wide">40th Ruby Wedding Anniversary</span>
+      </a>
+
+      <nav aria-label="年代ジャンプ" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+        <a href="#movie-section" class="px-2.5 py-1 rounded font-monoFilm text-xs font-bold text-film-muted hover:text-white hover:bg-film-darkroom transition shrink-0">
+          REEL 00
+        </a>
+        <div id="yearNavBar" class="flex items-center gap-1"></div>
+        <a href="#closing-section" class="px-2.5 py-1 rounded font-monoFilm text-xs font-bold text-film-muted hover:text-white hover:bg-film-darkroom transition shrink-0">
+          END
+        </a>
+      </nav>
+
+      <button type="button" id="relockBtn" title="パスコード画面に戻る" class="shrink-0 p-2 rounded-lg text-film-muted hover:text-film-ink hover:bg-film-border/60 transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="top" class="pt-10 pb-14 sm:pt-16 sm:pb-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-film-sheet border border-film-border rounded-2xl shadow-sm overflow-hidden">
+        <div class="sprocket-rail">
+          <div class="sprocket-holes"></div>
+        </div>
+
+        <div class="p-6 sm:p-10 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 font-monoFilm text-xs tracking-[0.2em] text-film-ruby font-bold mb-4">
+              <span>RUBY JUBILEE</span>
+              <span>/</span>
+              <span>1986–2026</span>
+            </div>
+
+            <h1 id="heroTitle" class="font-serifEn text-3xl sm:text-5xl font-semibold text-film-ink tracking-tight leading-tight mb-2">40th Wedding Anniversary</h1>
+            <p class="font-monoFilm text-sm sm:text-base text-film-muted tracking-widest mb-5">
+              1986–2026  |  <span id="heroSubTitle" class="font-serifJp text-film-ink font-medium">2016 — 2026 家族の10年フィルム記録</span>
+            </p>
+
+            <div class="w-14 h-[2px] bg-film-ruby mx-auto lg:mx-0 mb-6"></div>
+
+            <p id="heroLead" class="text-sm sm:text-base text-film-ink/85 leading-loose mb-8">2016年12月の真珠婚から、2026年のルビー婚（結婚40周年）まで。<br>家族旅行、新しい命の誕生、門出、安藤家の笑顔の日々を、写真、動画とともにお楽しみください。</p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <a href="#timeline-section" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-film-darkroom hover:bg-film-strip text-white text-xs sm:text-sm font-medium tracking-wider transition text-center">
+                REEL 01 (2016) から見る ↓
+              </a>
+              <a href="#movie-section" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-film-paper hover:bg-film-border/60 text-film-ink border border-film-border text-xs sm:text-sm font-medium tracking-wider transition text-center">
+                ▶ 記念ムービーを再生
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-film-strip p-3 rounded-xl shadow-md border border-black/20">
+              <div class="flex items-center justify-between font-monoFilm text-[10px] text-film-amber px-1 pb-2">
+                <span>KODAK / FAMILY 400</span>
+                <span>FRAME 00 • 1986–2026</span>
+              </div>
+              <div class="aspect-[4/3] rounded overflow-hidden bg-black">
+                <img id="heroPhotoImg" alt="40周年記念メインフレーム" class="w-full h-full object-cover">
+              </div>
+              <div class="flex items-center justify-between font-monoFilm text-[10px] text-white/60 px-1 pt-2">
+                <span>40TH RUBY ANNIVERSARY</span>
+                <span>35MM FILM ARCHIVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sprocket-rail">
+          <div class="sprocket-holes"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="movie-section" class="py-10 sm:py-14 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 reel-reveal is-visible">
+        <div>
+          <span class="font-monoFilm text-xs tracking-widest text-film-ruby font-bold block mb-1">
+            REEL 00 • MAIN DIGEST FILM (16:9)
+          </span>
+          <h2 class="font-serifJp text-xl sm:text-2xl font-semibold text-film-ink">
+            40th Anniversary Digest Movie
+          </h2>
+        </div>
+        <p id="movieCaption" class="text-xs text-film-muted">子どもたちからのサンクスムービー</p>
+      </div>
+
+      <div id="movieDropZone" class="bg-film-darkroom rounded-2xl overflow-hidden shadow-lg border border-black/30 reel-reveal is-visible">
+        <div class="sprocket-rail sprocket-rail-dark border-b border-white/10">
+          <div class="sprocket-holes"></div>
+        </div>
+
+        <div class="p-3 sm:p-5">
+          <div class="relative aspect-video rounded-lg overflow-hidden bg-black flex items-center justify-center">
+            <video id="anniversaryVideo" controls="" playsinline="" preload="metadata" class="w-full h-full object-contain hidden"></video>
+
+            <div id="moviePlaceholder" class="text-center p-6 max-w-md text-film-paper">
+              <div class="inline-block font-monoFilm text-xs text-film-amber border border-film-amber/40 px-3 py-1 rounded mb-3">
+                REEL 00 VIDEO SLOT
+              </div>
+              <p class="text-xs sm:text-sm text-film-paper/85 leading-relaxed mb-5">
+                DaVinci Resolveなどで書き出した動画ファイル（MP4 / MOV）を選択するか、この枠へドラッグ＆ドロップしてください。
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-film-ruby hover:bg-[#621b24] text-white text-xs sm:text-sm font-medium transition">
+                  <span>動画ファイルを選択</span>
+                  <input type="file" id="quickVideoInput" accept="video/mp4,video/quicktime,video/webm,video/*" class="hidden">
+                </label>
+                <button type="button" id="openEditorFromMovie" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-film-paper text-xs sm:text-sm transition cursor-pointer">
+                  編集パネルを開く
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 font-monoFilm text-[11px] text-white/65 px-1">
+            <span id="videoStatusLabel">STATUS: NO REEL LOADED</span>
+            <label class="cursor-pointer text-film-amber hover:underline">
+              CHANGE VIDEO FILE
+              <input type="file" id="quickVideoReplaceInput" accept="video/mp4,video/quicktime,video/webm,video/*" class="hidden">
+            </label>
+          </div>
+        </div>
+
+        <div class="sprocket-rail sprocket-rail-dark border-t border-white/10">
+          <div class="sprocket-holes"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="timeline-section" class="max-w-5xl mx-auto px-4 py-12 sm:py-16">
+    <div class="mb-10 sm:mb-12 border-b border-film-border pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3 reel-reveal is-visible">
+      <div>
+        <span class="font-monoFilm text-xs tracking-[0.2em] text-film-ruby font-bold block mb-1">
+          CONTACT SHEET • YEAR &gt; MONTH &gt; EVENT
+        </span>
+        <h2 class="font-serifJp text-2xl sm:text-3xl font-semibold text-film-ink">
+          2016 — 2026 年・月・イベントの記録
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm text-film-muted">
+        各イベントのカバー1枚をクリックすると、そのイベントの全写真・動画が開きます
+      </p>
+    </div>
+
+    <div id="timelineContainer" class="space-y-12 sm:space-y-16"></div>
+  </main>
+
+  <section id="closing-section" class="py-12 sm:py-16 px-4">
+    <div class="max-w-4xl mx-auto bg-film-darkroom text-film-paper rounded-2xl overflow-hidden shadow-md reel-reveal is-visible">
+      <div class="sprocket-rail sprocket-rail-dark border-b border-white/10">
+        <div class="sprocket-holes"></div>
+      </div>
+
+      <div class="p-8 sm:p-12 text-center max-w-2xl mx-auto">
+        <p class="font-monoFilm text-xs tracking-[0.25em] text-film-amber uppercase mb-3">
+          END OF REEL • 1986–2026
+        </p>
+        <h2 id="closingTitle" class="font-serifJp text-xl sm:text-2xl font-semibold text-white mb-4">結婚40周年、本当におめでとう</h2>
+        <p id="closingBody" class="text-sm sm:text-base text-film-paper/85 leading-loose">2016年の真珠婚から10年、家族が増え、新しい門出や旅を重ねながら、いつもあたたかく見守り支えてくれてありがとう。これからも健康第一で、笑顔あふれる毎日がいつまでも続きますように。</p>
+      </div>
+
+      <div class="sprocket-rail sprocket-rail-dark border-t border-white/10">
+        <div class="sprocket-holes"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-8 px-4 text-center font-monoFilm text-xs text-film-muted pb-24">
+    <p id="footerText">40TH RUBY WEDDING ANNIVERSARY • 1986–2026 PRIVATE FAMILY ARCHIVE</p>
+    <div id="footerExtra" class="mt-4 space-y-1">
+      <p>Mycn-dij</p>
+      <p>Tskn-gnk?</p>
+      <p>Hrcn-prpr</p>
+      <p>Kycn-bbbb</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="イベントギャラリービューアー" class="fixed inset-0 z-50 flex-col items-center justify-center modal-overlay p-3 sm:p-6 hidden">
+    <button type="button" id="lightboxClose" aria-label="閉じる" class="fixed top-3 right-3 sm:top-5 sm:right-6 w-10 h-10 rounded-full bg-white/15 text-white hover:bg-film-ruby flex items-center justify-center text-lg transition cursor-pointer z-30">
+      ✕
+    </button>
+
+    <div class="max-w-4xl w-full bg-film-strip rounded-2xl overflow-hidden shadow-2xl border border-white/15 flex flex-col max-h-[92vh]">
+      <div class="sprocket-rail sprocket-rail-dark border-b border-white/10 shrink-0">
+        <div class="sprocket-holes"></div>
+      </div>
+
+      <div class="px-4 sm:px-6 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="lightboxBadge" class="font-monoFilm text-xs text-film-amber font-bold tracking-wider"></span>
+          <h3 id="lightboxEventTitle" class="font-serifJp text-sm sm:text-base font-semibold text-white"></h3>
+        </div>
+        <span id="lightboxCounter" class="font-monoFilm text-xs text-film-amber bg-black/50 border border-film-amber/30 px-2.5 py-0.5 rounded"></span>
+      </div>
+
+      <div class="relative flex-1 min-h-0 bg-black flex items-center justify-center p-2 sm:p-4 select-none">
+        <button type="button" id="lightboxPrev" aria-label="prev" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-film-darkroom/85 hover:bg-film-ruby text-white border border-white/20 text-xs sm:text-sm font-medium transition cursor-pointer z-20 shadow-lg" style="display: block;">
+          ← prev
+        </button>
+
+        <div id="lightboxStage" class="w-full h-full flex items-center justify-center overflow-hidden">
+          <img id="lightboxImg" alt="" class="max-h-[48vh] sm:max-h-[52vh] w-auto object-contain rounded">
+          <video id="lightboxVideo" controls="" playsinline="" preload="metadata" class="max-h-[48vh] sm:max-h-[52vh] w-auto max-w-full rounded hidden"></video>
+        </div>
+
+        <button type="button" id="lightboxNext" aria-label="next" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-film-darkroom/85 hover:bg-film-ruby text-white border border-white/20 text-xs sm:text-sm font-medium transition cursor-pointer z-20 shadow-lg" style="display: block;">
+          next →
+        </button>
+      </div>
+
+      <div class="px-4 sm:px-6 py-2.5 bg-film-darkroom/90 border-t border-white/10 shrink-0">
+        <p id="lightboxCaption" class="text-xs sm:text-sm text-film-paper text-center min-h-[20px]"></p>
+      </div>
+
+      <div id="lightboxThumbStripWrapper" class="bg-film-darkroom px-4 sm:px-6 py-3 border-t border-white/10 shrink-0">
+        <div class="flex items-center justify-between font-monoFilm text-[10px] text-white/55 mb-2">
+          <span>EVENT CONTACT SHEET（サムネイルをクリックして切替）</span>
+          <span id="lightboxThumbCountLabel">全16枚</span>
+        </div>
+        <div id="lightboxThumbStrip" class="flex items-center gap-2.5 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div class="sprocket-rail sprocket-rail-dark border-t border-white/10 shrink-0">
+        <div class="sprocket-holes"></div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="fabEdit" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-5 py-3 rounded-full bg-film-darkroom hover:bg-film-ruby text-white text-xs sm:text-sm font-medium shadow-xl border border-white/20 transition cursor-pointer">
+    <span>✏️</span>
+    <span>写真・文章を編集</span>
+  </button>
+
+  <aside id="editorDrawer" aria-label="サイト内容の編集" class="editor-drawer fixed top-0 right-0 z-50 w-full max-w-md h-full bg-film-paper border-l border-film-border shadow-2xl flex flex-col">
+    <div class="px-5 py-4 bg-film-darkroom text-film-paper flex items-center justify-between">
+      <div>
+        <span class="block font-monoFilm text-[10px] tracking-widest text-film-amber">FILM ARCHIVE EDITOR</span>
+        <h3 class="font-serifJp text-base font-semibold">写真・文章を編集</h3>
+      </div>
+      <button type="button" id="editorClose" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition cursor-pointer">
+        閉じる ✕
+      </button>
+    </div>
+
+    <div id="editorBody" class="p-5 overflow-y-auto flex-1 min-h-0 space-y-5"></div>
+
+    <div class="editor-drawer-footer shrink-0 p-4 bg-film-sheet border-t border-film-border flex flex-col gap-2">
+      <p class="hidden sm:block text-[11px] text-film-muted leading-snug">
+        ※ 新しく追加した写真・動画はBase64埋め込みを行わず、<strong>img/ファイル名</strong>・<strong>video/ファイル名</strong>の相対パスで軽量保存されます。公開時は同じフォルダ構成で配置してください。<br>
+        ※ 編集内容はこのブラウザに自動保存されます。<strong>サイトに公開するには、下のボタンで保存したindex.htmlをサーバーへ上げ直してください。</strong>
+      </p>
+      <div id="saveStatus" role="status" aria-live="polite" class="text-[11px] leading-snug min-h-[18px] text-film-muted"></div>
+      <button type="button" id="downloadHtmlBtn" class="w-full py-3 px-4 rounded-xl bg-film-ruby hover:bg-[#621b24] text-white text-xs sm:text-sm font-medium tracking-wider transition cursor-pointer">💾 変更を反映してHTMLを保存</button>
+      <button type="button" id="copyHtmlBtn" class="text-[11px] text-film-muted underline underline-offset-2 hover:text-film-ruby cursor-pointer">うまく保存できない場合：HTML全文をコピーする</button>
+      <button type="button" id="resetDefaultBtn" class="w-full py-2 px-3 rounded-xl bg-transparent hover:bg-film-paper text-film-muted text-xs transition cursor-pointer">
+        最後に保存したHTMLの内容に戻す
+      </button>
+    </div>
+  </aside>
+
+  <!-- サイトの内容（テキスト・年表・写真パス）。編集画面から保存すると自動で更新されます -->
+  <script id="initial-site-data" type="application/json">{
+  "passcodes": [
+    "1986",
+    "2026"
+  ],
+  "headerTitle": "40th Ruby Wedding Anniversary",
+  "heroTitle": "40th Wedding Anniversary",
+  "heroSubTitle": "2016 — 2026 家族の10年フィルム記録",
+  "heroLead": "2016年12月の真珠婚から、2026年のルビー婚（結婚40周年）まで。\n家族旅行、新しい命の誕生、門出、安藤家の笑顔の日々を、写真、動画とともにお楽しみください。",
+  "heroPhoto": "img/IMG_6944.JPG",
+  "movieCaption": "子どもたちからのサンクスムービー",
+  "movieSrc": "video/サンクスファイナル.mp4",
+  "closingTitle": "結婚40周年、本当におめでとう",
+  "closingBody": "2016年の真珠婚から10年、家族が増え、新しい門出や旅を重ねながら、いつもあたたかく見守り支えてくれてありがとう。これからも健康第一で、笑顔あふれる毎日がいつまでも続きますように。",
+  "footerText": "40TH RUBY WEDDING ANNIVERSARY • 1986–2026 PRIVATE FAMILY ARCHIVE",
+  "years": [
+    {
+      "year": 2016,
+      "heading": "30周年の節目・真珠婚を迎えた年",
+      "events": [
+        {
+          "month": "12月",
+          "title": "真珠婚（結婚30周年）のお祝い",
+          "note": "久々のスタジオ家族写真、そして叙々苑でご飯",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_6939.JPG",
+              "fileName": "IMG_6939.JPG",
+              "caption": "IMG_6939"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6940.JPG",
+              "fileName": "IMG_6940.JPG",
+              "caption": "IMG_6940"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6943.JPG",
+              "fileName": "IMG_6943.JPG",
+              "caption": "IMG_6943"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6944.JPG",
+              "fileName": "IMG_6944.JPG",
+              "caption": "IMG_6944"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6945.JPG",
+              "fileName": "IMG_6945.JPG",
+              "caption": "IMG_6945"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6946.JPG",
+              "fileName": "IMG_6946.JPG",
+              "caption": "IMG_6946"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6947.JPG",
+              "fileName": "IMG_6947.JPG",
+              "caption": "IMG_6947"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6948.JPG",
+              "fileName": "IMG_6948.JPG",
+              "caption": "IMG_6948"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6949.JPG",
+              "fileName": "IMG_6949.JPG",
+              "caption": "IMG_6949"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6950.JPG",
+              "fileName": "IMG_6950.JPG",
+              "caption": "IMG_6950"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2017,
+      "heading": "初孫！お祝い・旅が重なった年",
+      "events": [
+        {
+          "month": "1月28日",
+          "title": "真奈 誕生",
+          "note": "家族に新しい笑顔が加わった喜びの1月。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7386.JPG",
+              "fileName": "IMG_7386.JPG",
+              "caption": "IMG_7386"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7388.JPG",
+              "fileName": "IMG_7388.JPG",
+              "caption": "IMG_7388"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7390.JPG",
+              "fileName": "IMG_7390.JPG",
+              "caption": "IMG_7390"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7391.JPG",
+              "fileName": "IMG_7391.JPG",
+              "caption": "IMG_7391"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7417.JPG",
+              "fileName": "IMG_7417.JPG",
+              "caption": "IMG_7417"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7800_edited.jpg",
+              "fileName": "IMG_7800_edited.jpg",
+              "caption": "IMG_7800"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7801_edited.jpg",
+              "fileName": "IMG_7801_edited.jpg",
+              "caption": "IMG_7801"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7802_edited.jpg",
+              "fileName": "IMG_7802_edited.jpg",
+              "caption": "IMG_7802"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7787_edited.jpg",
+              "fileName": "IMG_7787_edited.jpg",
+              "caption": "IMG_7787"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7788_edited.jpg",
+              "fileName": "IMG_7788_edited.jpg",
+              "caption": "IMG_7788"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7789_edited.jpg",
+              "fileName": "IMG_7789_edited.jpg",
+              "caption": "IMG_7789"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7790_edited.jpg",
+              "fileName": "IMG_7790_edited.jpg",
+              "caption": "IMG_7790"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7791_edited.jpg",
+              "fileName": "IMG_7791_edited.jpg",
+              "caption": "IMG_7791"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7792_edited.jpg",
+              "fileName": "IMG_7792_edited.jpg",
+              "caption": "IMG_7792"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7793_edited.jpg",
+              "fileName": "IMG_7793_edited.jpg",
+              "caption": "IMG_7793"
+            }
+          ]
+        },
+        {
+          "month": "4月",
+          "title": "氏家じじばばと「界 川治」へ",
+          "note": "春の川治温泉・界 川治での家族の思い出。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7794_edited.jpg",
+              "fileName": "IMG_7794_edited.jpg",
+              "caption": "IMG_7794"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7795_edited.jpg",
+              "fileName": "IMG_7795_edited.jpg",
+              "caption": "IMG_7795"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7796.JPG",
+              "fileName": "IMG_7796.JPG",
+              "caption": "IMG_7796"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7797.JPG",
+              "fileName": "IMG_7797.JPG",
+              "caption": "IMG_7797"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6977.JPG",
+              "fileName": "IMG_6977.JPG",
+              "caption": "IMG_6977"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6978.JPG",
+              "fileName": "IMG_6978.JPG",
+              "caption": "IMG_6978"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7381.JPG",
+              "fileName": "IMG_7381.JPG",
+              "caption": "IMG_7381"
+            }
+          ]
+        },
+        {
+          "month": "3–9月",
+          "title": "キヨ シカゴ留学",
+          "note": "人生初・知り合いが一人もいない世界への挑戦",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7198.JPG",
+              "fileName": "IMG_7198.JPG",
+              "caption": "IMG_7198"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7199.JPG",
+              "fileName": "IMG_7199.JPG",
+              "caption": "IMG_7199"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6951.JPG",
+              "fileName": "IMG_6951.JPG",
+              "caption": "IMG_6951"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6952.JPG",
+              "fileName": "IMG_6952.JPG",
+              "caption": "IMG_6952"
+            }
+          ]
+        },
+        {
+          "month": "11月",
+          "title": "たばこ屋のおばあちゃん 米寿祝い",
+          "note": "マンダリンホテルにて、小籠包と中国紅茶に舌鼓",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7064.JPG",
+              "fileName": "IMG_7064.JPG",
+              "caption": "IMG_7064"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7065.JPG",
+              "fileName": "IMG_7065.JPG",
+              "caption": "IMG_7065"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7066.JPG",
+              "fileName": "IMG_7066.JPG",
+              "caption": "IMG_7066"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7067.JPG",
+              "fileName": "IMG_7067.JPG",
+              "caption": "IMG_7067"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7250.JPG",
+              "fileName": "IMG_7250.JPG",
+              "caption": "IMG_7250"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "heading": "としの名前が！韓国旅行",
+      "events": [
+        {
+          "month": "1月",
+          "title": "とし 本出版",
+          "note": "安藤家の誇りだね",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_6992.JPG",
+              "fileName": "IMG_6992.JPG",
+              "caption": "IMG_6992"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_6993.JPG",
+              "fileName": "IMG_6993.JPG",
+              "caption": "IMG_6993"
+            }
+          ]
+        },
+        {
+          "month": "7月",
+          "title": "父母 韓国旅行",
+          "note": "夏の韓国を満喫したふたりの旅の記録。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7766.JPG",
+              "fileName": "IMG_7766.JPG",
+              "caption": "IMG_7766"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7768.JPG",
+              "fileName": "IMG_7768.JPG",
+              "caption": "IMG_7768"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7770.JPG",
+              "fileName": "IMG_7770.JPG",
+              "caption": "IMG_7770"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7772.JPG",
+              "fileName": "IMG_7772.JPG",
+              "caption": "IMG_7772"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7773.JPG",
+              "fileName": "IMG_7773.JPG",
+              "caption": "IMG_7773"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7774.JPG",
+              "fileName": "IMG_7774.JPG",
+              "caption": "IMG_7774"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7775.JPG",
+              "fileName": "IMG_7775.JPG",
+              "caption": "IMG_7775"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7776.JPG",
+              "fileName": "IMG_7776.JPG",
+              "caption": "IMG_7776"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7779.JPG",
+              "fileName": "IMG_7779.JPG",
+              "caption": "IMG_7779"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7780.JPG",
+              "fileName": "IMG_7780.JPG",
+              "caption": "IMG_7780"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "heading": "卒業・七五三・卒寿祝いと笑顔が続いた年",
+      "events": [
+        {
+          "month": "3月",
+          "title": "きよ 大学卒業",
+          "note": "父、母、約20年間の子育て本当にお疲れ様でした",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7134.JPG",
+              "fileName": "IMG_7134.JPG",
+              "caption": "IMG_7134"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7135.JPG",
+              "fileName": "IMG_7135.JPG",
+              "caption": "IMG_7135"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7136.JPG",
+              "fileName": "IMG_7136.JPG",
+              "caption": "IMG_7136"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7137.JPG",
+              "fileName": "IMG_7137.JPG",
+              "caption": "IMG_7137"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7138.JPG",
+              "fileName": "IMG_7138.JPG",
+              "caption": "IMG_7138"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7139.JPG",
+              "fileName": "IMG_7139.JPG",
+              "caption": "IMG_7139"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7140.JPG",
+              "fileName": "IMG_7140.JPG",
+              "caption": "IMG_7140"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7141.JPG",
+              "fileName": "IMG_7141.JPG",
+              "caption": "IMG_7141"
+            }
+          ]
+        },
+        {
+          "month": "8月",
+          "title": "氏家じじばばと那須",
+          "note": "サンバレーと牧場、前日に酒盛り！",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7145.JPG",
+              "fileName": "IMG_7145.JPG",
+              "caption": "IMG_7145"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7146.JPG",
+              "fileName": "IMG_7146.JPG",
+              "caption": "IMG_7146"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7147.JPG",
+              "fileName": "IMG_7147.JPG",
+              "caption": "IMG_7147"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7148.JPG",
+              "fileName": "IMG_7148.JPG",
+              "caption": "IMG_7148"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7149.JPG",
+              "fileName": "IMG_7149.JPG",
+              "caption": "IMG_7149"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7150.JPG",
+              "fileName": "IMG_7150.JPG",
+              "caption": "IMG_7150"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7151.JPG",
+              "fileName": "IMG_7151.JPG",
+              "caption": "IMG_7151"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7152.JPG",
+              "fileName": "IMG_7152.JPG",
+              "caption": "IMG_7152"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7153.JPG",
+              "fileName": "IMG_7153.JPG",
+              "caption": "IMG_7153"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7154.JPG",
+              "fileName": "IMG_7154.JPG",
+              "caption": "IMG_7154"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7155.JPG",
+              "fileName": "IMG_7155.JPG",
+              "caption": "IMG_7155"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7156.JPG",
+              "fileName": "IMG_7156.JPG",
+              "caption": "IMG_7156"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7157.JPG",
+              "fileName": "IMG_7157.JPG",
+              "caption": "IMG_7157"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7158.JPG",
+              "fileName": "IMG_7158.JPG",
+              "caption": "IMG_7158"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7159.JPG",
+              "fileName": "IMG_7159.JPG",
+              "caption": "IMG_7159"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7160.JPG",
+              "fileName": "IMG_7160.JPG",
+              "caption": "IMG_7160"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7161.JPG",
+              "fileName": "IMG_7161.JPG",
+              "caption": "IMG_7161"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7162.JPG",
+              "fileName": "IMG_7162.JPG",
+              "caption": "IMG_7162"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7163.JPG",
+              "fileName": "IMG_7163.JPG",
+              "caption": "IMG_7163"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7164.JPG",
+              "fileName": "IMG_7164.JPG",
+              "caption": "IMG_7164"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7165.JPG",
+              "fileName": "IMG_7165.JPG",
+              "caption": "IMG_7165"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7166.JPG",
+              "fileName": "IMG_7166.JPG",
+              "caption": "IMG_7166"
+            }
+          ]
+        },
+        {
+          "month": "9月",
+          "title": "真奈の七五三",
+          "note": "すくすく成長したプリンセスの七五三のお祝い。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7167.JPG",
+              "fileName": "IMG_7167.JPG",
+              "caption": "IMG_7167"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7168.JPG",
+              "fileName": "IMG_7168.JPG",
+              "caption": "IMG_7168"
+            }
+          ]
+        },
+        {
+          "month": "11月",
+          "title": "たばこ屋のおばあちゃん 卒寿祝い",
+          "note": "大阪・三府鮨にて、まなもよく頑張りました",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7254.JPG",
+              "fileName": "IMG_7254.JPG",
+              "caption": "IMG_7254"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7256.JPG",
+              "fileName": "IMG_7256.JPG",
+              "caption": "IMG_7256"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7257.JPG",
+              "fileName": "IMG_7257.JPG",
+              "caption": "IMG_7257"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7258.JPG",
+              "fileName": "IMG_7258.JPG",
+              "caption": "IMG_7258"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7259.JPG",
+              "fileName": "IMG_7259.JPG",
+              "caption": "IMG_7259"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7260.JPG",
+              "fileName": "IMG_7260.JPG",
+              "caption": "IMG_7260"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "heading": "家族で支え合い、大切な別れを見送った年",
+      "events": [
+        {
+          "month": "2月",
+          "title": "父 白内障の手術",
+          "note": "視界がクリアになった2月の白内障手術。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7366.JPG",
+              "fileName": "IMG_7366.JPG",
+              "caption": "IMG_7366"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7177.JPG",
+              "fileName": "IMG_7177.JPG",
+              "caption": "IMG_7177"
+            }
+          ]
+        },
+        {
+          "month": "6月",
+          "title": "父 食道がんの手術",
+          "note": "家族みんなで回復を願い、乗り越えた大きな節目。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7305.JPG",
+              "fileName": "IMG_7305.JPG",
+              "caption": "IMG_7305"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7306.JPG",
+              "fileName": "IMG_7306.JPG",
+              "caption": "IMG_7306"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7311.JPG",
+              "fileName": "IMG_7311.JPG",
+              "caption": "IMG_7311"
+            }
+          ]
+        },
+        {
+          "month": "9月",
+          "title": "たばこ屋のおばあちゃん 永眠",
+          "note": "たくさんの愛情と記憶を残してくれたおばあちゃんへ、感謝を込めて。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7186.JPG",
+              "fileName": "IMG_7186.JPG",
+              "caption": "IMG_7186"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7187.JPG",
+              "fileName": "IMG_7187.JPG",
+              "caption": "IMG_7187"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "heading": "新しい土地への異動と、新しい家族の始まり",
+      "events": [
+        {
+          "month": "2月",
+          "title": "ひろ 大分異動",
+          "note": "海なし県から九州はみんながびっくり",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7354.JPG",
+              "fileName": "IMG_7354.JPG",
+              "caption": "IMG_7354"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7357.JPG",
+              "fileName": "IMG_7357.JPG",
+              "caption": "IMG_7357"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7358.JPG",
+              "fileName": "IMG_7358.JPG",
+              "caption": "IMG_7358"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7363.JPG",
+              "fileName": "IMG_7363.JPG",
+              "caption": "IMG_7363"
+            }
+          ]
+        },
+        {
+          "month": "10月",
+          "title": "とし 結婚",
+          "note": "刀は鞘に納めつつ、いつでも抜ける心持ちが大切",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7320.JPG",
+              "fileName": "IMG_7320.JPG",
+              "caption": "IMG_7320"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7321.JPG",
+              "fileName": "IMG_7321.JPG",
+              "caption": "IMG_7321"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7322.JPG",
+              "fileName": "IMG_7322.JPG",
+              "caption": "IMG_7322"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7323.JPG",
+              "fileName": "IMG_7323.JPG",
+              "caption": "IMG_7323"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7804.JPG",
+              "fileName": "IMG_7804.JPG",
+              "caption": "IMG_7804"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7348.JPG",
+              "fileName": "IMG_7348.JPG",
+              "caption": "IMG_7348"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "heading": "新たな挑戦の会社設立と、祝福の結婚式",
+      "events": [
+        {
+          "month": "4月",
+          "title": "父 会社設立",
+          "note": "新たなステージへ踏み出した4月の会社設立。",
+          "media": []
+        },
+        {
+          "month": "11月",
+          "title": "とし 結婚式 in 品川プリンスホテル",
+          "note": "心地よい距離であたたかな空気に包まれた素敵な式でした",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7359.JPG",
+              "fileName": "IMG_7359.JPG",
+              "caption": "IMG_7359"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7360.JPG",
+              "fileName": "IMG_7360.JPG",
+              "caption": "IMG_7360"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7364.JPG",
+              "fileName": "IMG_7364.JPG",
+              "caption": "IMG_7364"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "heading": "小学校入学と、新しい門出の夏",
+      "events": [
+        {
+          "month": "4月",
+          "title": "真奈 小学校入学",
+          "note": "ピカピカのランドセルで迎えた小学校入学式。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7344.JPG",
+              "fileName": "IMG_7344.JPG",
+              "caption": "IMG_7344"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7345.JPG",
+              "fileName": "IMG_7345.JPG",
+              "caption": "IMG_7345"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7346.JPG",
+              "fileName": "IMG_7346.JPG",
+              "caption": "IMG_7346"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7347.JPG",
+              "fileName": "IMG_7347.JPG",
+              "caption": "IMG_7347"
+            }
+          ]
+        },
+        {
+          "month": "7月21日",
+          "title": "きよ 結婚",
+          "note": "この後に過去最大級のケンカをして、晩ごはんを一緒に食べなかったのも良い思い出",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7408.JPG",
+              "fileName": "IMG_7408.JPG",
+              "caption": "IMG_7408"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7414.JPG",
+              "fileName": "IMG_7414.JPG",
+              "caption": "IMG_7414"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "heading": "誕生・別れ・結婚・還暦祝いが巡った濃密な1年",
+      "events": [
+        {
+          "month": "1月30日",
+          "title": "結衣 誕生",
+          "note": "新しい年の幕開けとともに結衣が誕生し、家族みんなが笑顔に包まれた喜びの1月。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7425.JPG",
+              "fileName": "IMG_7425.JPG",
+              "caption": "IMG_7425"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7426.JPG",
+              "fileName": "IMG_7426.JPG",
+              "caption": "IMG_7426"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7427.JPG",
+              "fileName": "IMG_7427.JPG",
+              "caption": "IMG_7427"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7457.JPG",
+              "fileName": "IMG_7457.JPG",
+              "caption": "IMG_7457"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7686.JPG",
+              "fileName": "IMG_7686.JPG",
+              "caption": "IMG_7686"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7687.JPG",
+              "fileName": "IMG_7687.JPG",
+              "caption": "IMG_7687"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7688.JPG",
+              "fileName": "IMG_7688.JPG",
+              "caption": "IMG_7688"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7689.JPG",
+              "fileName": "IMG_7689.JPG",
+              "caption": "IMG_7689"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7691.JPG",
+              "fileName": "IMG_7691.JPG",
+              "caption": "IMG_7691"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7692.JPG",
+              "fileName": "IMG_7692.JPG",
+              "caption": "IMG_7692"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7693.JPG",
+              "fileName": "IMG_7693.JPG",
+              "caption": "IMG_7693"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7417.JPG",
+              "fileName": "IMG_7417.JPG",
+              "caption": "IMG_7417"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7418.JPG",
+              "fileName": "IMG_7418.JPG",
+              "caption": "IMG_7418"
+            }
+          ]
+        },
+        {
+          "month": "4月",
+          "title": "氏家のおじいちゃん おやすみ",
+          "note": "絶対に笑ってはいけない",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7419.JPG",
+              "fileName": "IMG_7419.JPG",
+              "caption": "IMG_7419"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7420.JPG",
+              "fileName": "IMG_7420.JPG",
+              "caption": "IMG_7420"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7421.JPG",
+              "fileName": "IMG_7421.JPG",
+              "caption": "IMG_7421"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7422.JPG",
+              "fileName": "IMG_7422.JPG",
+              "caption": "IMG_7422"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7423.JPG",
+              "fileName": "IMG_7423.JPG",
+              "caption": "IMG_7423"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7424.JPG",
+              "fileName": "IMG_7424.JPG",
+              "caption": "IMG_7424"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7425.JPG",
+              "fileName": "IMG_7425.JPG",
+              "caption": "IMG_7425"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7426.JPG",
+              "fileName": "IMG_7426.JPG",
+              "caption": "IMG_7426"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7427.JPG",
+              "fileName": "IMG_7427.JPG",
+              "caption": "IMG_7427"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7428.JPG",
+              "fileName": "IMG_7428.JPG",
+              "caption": "IMG_7428"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7429.JPG",
+              "fileName": "IMG_7429.JPG",
+              "caption": "IMG_7429"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7430.JPG",
+              "fileName": "IMG_7430.JPG",
+              "caption": "IMG_7430"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7433.JPG",
+              "fileName": "IMG_7433.JPG",
+              "caption": "IMG_7433"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7434.JPG",
+              "fileName": "IMG_7434.JPG",
+              "caption": "IMG_7434"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7435.JPG",
+              "fileName": "IMG_7435.JPG",
+              "caption": "IMG_7435"
+            }
+          ]
+        },
+        {
+          "month": "5月",
+          "title": "ハロー！POLOちゃん",
+          "note": "グッバイ！イプサムちゃん",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7535.JPG",
+              "fileName": "IMG_7535.JPG",
+              "caption": "IMG_7535"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7462.JPG",
+              "fileName": "IMG_7462.JPG",
+              "caption": "IMG_7462"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7463.JPG",
+              "fileName": "IMG_7463.JPG",
+              "caption": "IMG_7463"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7464.JPG",
+              "fileName": "IMG_7464.JPG",
+              "caption": "IMG_7464"
+            }
+          ]
+        },
+        {
+          "month": "6月",
+          "title": "ひろ 結婚",
+          "note": "祝福に包まれた6月の結婚。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7456.JPG",
+              "fileName": "IMG_7456.JPG",
+              "caption": "IMG_7456"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7458.JPG",
+              "fileName": "IMG_7458.JPG",
+              "caption": "IMG_7458"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7460.JPG",
+              "fileName": "IMG_7460.JPG",
+              "caption": "IMG_7460"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7411.JPG",
+              "fileName": "IMG_7411.JPG",
+              "caption": "IMG_7411"
+            }
+          ]
+        },
+        {
+          "month": "7月",
+          "title": "大分旅行",
+          "note": "夏の景色と温泉・グルメを楽しんだ大分旅行。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7537.JPG",
+              "fileName": "IMG_7537.JPG",
+              "caption": "IMG_7537"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7538.JPG",
+              "fileName": "IMG_7538.JPG",
+              "caption": "IMG_7538"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7539.JPG",
+              "fileName": "IMG_7539.JPG",
+              "caption": "IMG_7539"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7540.JPG",
+              "fileName": "IMG_7540.JPG",
+              "caption": "IMG_7540"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7541.JPG",
+              "fileName": "IMG_7541.JPG",
+              "caption": "IMG_7541"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7542.JPG",
+              "fileName": "IMG_7542.JPG",
+              "caption": "IMG_7542"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7543.JPG",
+              "fileName": "IMG_7543.JPG",
+              "caption": "IMG_7543"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7544.JPG",
+              "fileName": "IMG_7544.JPG",
+              "caption": "IMG_7544"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7545.JPG",
+              "fileName": "IMG_7545.JPG",
+              "caption": "IMG_7545"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7546.JPG",
+              "fileName": "IMG_7546.JPG",
+              "caption": "IMG_7546"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7547.JPG",
+              "fileName": "IMG_7547.JPG",
+              "caption": "IMG_7547"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7548.JPG",
+              "fileName": "IMG_7548.JPG",
+              "caption": "IMG_7548"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7549.JPG",
+              "fileName": "IMG_7549.JPG",
+              "caption": "IMG_7549"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7550.JPG",
+              "fileName": "IMG_7550.JPG",
+              "caption": "IMG_7550"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7551.JPG",
+              "fileName": "IMG_7551.JPG",
+              "caption": "IMG_7551"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7552.JPG",
+              "fileName": "IMG_7552.JPG",
+              "caption": "IMG_7552"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7553.JPG",
+              "fileName": "IMG_7553.JPG",
+              "caption": "IMG_7553"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7554.JPG",
+              "fileName": "IMG_7554.JPG",
+              "caption": "IMG_7554"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7555.JPG",
+              "fileName": "IMG_7555.JPG",
+              "caption": "IMG_7555"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7556.JPG",
+              "fileName": "IMG_7556.JPG",
+              "caption": "IMG_7556"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7557.JPG",
+              "fileName": "IMG_7557.JPG",
+              "caption": "IMG_7557"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7558.JPG",
+              "fileName": "IMG_7558.JPG",
+              "caption": "IMG_7558"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7559.JPG",
+              "fileName": "IMG_7559.JPG",
+              "caption": "IMG_7559"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7560.JPG",
+              "fileName": "IMG_7560.JPG",
+              "caption": "IMG_7560"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7561.JPG",
+              "fileName": "IMG_7561.JPG",
+              "caption": "IMG_7561"
+            }
+          ]
+        },
+        {
+          "month": "9月",
+          "title": "母 還暦祝い（有馬温泉）",
+          "note": "宴会場貸切って最高だね",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7565.JPG",
+              "fileName": "IMG_7565.JPG",
+              "caption": "IMG_7565"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7566.JPG",
+              "fileName": "IMG_7566.JPG",
+              "caption": "IMG_7566"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7567.JPG",
+              "fileName": "IMG_7567.JPG",
+              "caption": "IMG_7567"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7568.JPG",
+              "fileName": "IMG_7568.JPG",
+              "caption": "IMG_7568"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7569.JPG",
+              "fileName": "IMG_7569.JPG",
+              "caption": "IMG_7569"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7570.JPG",
+              "fileName": "IMG_7570.JPG",
+              "caption": "IMG_7570"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7571.JPG",
+              "fileName": "IMG_7571.JPG",
+              "caption": "IMG_7571"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7572.JPG",
+              "fileName": "IMG_7572.JPG",
+              "caption": "IMG_7572"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7573.JPG",
+              "fileName": "IMG_7573.JPG",
+              "caption": "IMG_7573"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7574.JPG",
+              "fileName": "IMG_7574.JPG",
+              "caption": "IMG_7574"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7575.JPG",
+              "fileName": "IMG_7575.JPG",
+              "caption": "IMG_7575"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7576.JPG",
+              "fileName": "IMG_7576.JPG",
+              "caption": "IMG_7576"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7577.JPG",
+              "fileName": "IMG_7577.JPG",
+              "caption": "IMG_7577"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7578.JPG",
+              "fileName": "IMG_7578.JPG",
+              "caption": "IMG_7578"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7579.JPG",
+              "fileName": "IMG_7579.JPG",
+              "caption": "IMG_7579"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7580.JPG",
+              "fileName": "IMG_7580.JPG",
+              "caption": "IMG_7580"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7586.JPG",
+              "fileName": "IMG_7586.JPG",
+              "caption": "IMG_7586"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7587.JPG",
+              "fileName": "IMG_7587.JPG",
+              "caption": "IMG_7587"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "heading": "結婚式・古希・EXPO・新しい命と祝祭の年",
+      "events": [
+        {
+          "month": "2月",
+          "title": "キヨ 結婚式",
+          "note": "また渡風亭いこうね",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7601.JPG",
+              "fileName": "IMG_7601.JPG",
+              "caption": "IMG_7601"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7602.JPG",
+              "fileName": "IMG_7602.JPG",
+              "caption": "IMG_7602"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7603.JPG",
+              "fileName": "IMG_7603.JPG",
+              "caption": "IMG_7603"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7604.JPG",
+              "fileName": "IMG_7604.JPG",
+              "caption": "IMG_7604"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7605.JPG",
+              "fileName": "IMG_7605.JPG",
+              "caption": "IMG_7605"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7606.JPG",
+              "fileName": "IMG_7606.JPG",
+              "caption": "IMG_7606"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7607.JPG",
+              "fileName": "IMG_7607.JPG",
+              "caption": "IMG_7607"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7609.JPG",
+              "fileName": "IMG_7609.JPG",
+              "caption": "IMG_7609"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7613.JPG",
+              "fileName": "IMG_7613.JPG",
+              "caption": "IMG_7613"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7614.JPG",
+              "fileName": "IMG_7614.JPG",
+              "caption": "IMG_7614"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7615.JPG",
+              "fileName": "IMG_7615.JPG",
+              "caption": "IMG_7615"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7616.JPG",
+              "fileName": "IMG_7616.JPG",
+              "caption": "IMG_7616"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7617.JPG",
+              "fileName": "IMG_7617.JPG",
+              "caption": "IMG_7617"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7618.JPG",
+              "fileName": "IMG_7618.JPG",
+              "caption": "IMG_7618"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7619.JPG",
+              "fileName": "IMG_7619.JPG",
+              "caption": "IMG_7619"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7620.JPG",
+              "fileName": "IMG_7620.JPG",
+              "caption": "IMG_7620"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7621.JPG",
+              "fileName": "IMG_7621.JPG",
+              "caption": "IMG_7621"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7622.JPG",
+              "fileName": "IMG_7622.JPG",
+              "caption": "IMG_7622"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7623.JPG",
+              "fileName": "IMG_7623.JPG",
+              "caption": "IMG_7623"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7651.JPG",
+              "fileName": "IMG_7651.JPG",
+              "caption": "IMG_7651"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7652.JPG",
+              "fileName": "IMG_7652.JPG",
+              "caption": "IMG_7652"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7653.JPG",
+              "fileName": "IMG_7653.JPG",
+              "caption": "IMG_7653"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7654.JPG",
+              "fileName": "IMG_7654.JPG",
+              "caption": "IMG_7654"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7655.JPG",
+              "fileName": "IMG_7655.JPG",
+              "caption": "IMG_7655"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7656.JPG",
+              "fileName": "IMG_7656.JPG",
+              "caption": "IMG_7656"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7657.JPG",
+              "fileName": "IMG_7657.JPG",
+              "caption": "IMG_7657"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7658.JPG",
+              "fileName": "IMG_7658.JPG",
+              "caption": "IMG_7658"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7659.JPG",
+              "fileName": "IMG_7659.JPG",
+              "caption": "IMG_7659"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7660.JPG",
+              "fileName": "IMG_7660.JPG",
+              "caption": "IMG_7660"
+            }
+          ]
+        },
+        {
+          "month": "3月",
+          "title": "父 古希祝い（宇都宮）",
+          "note": "姉ちゃん！カレンダーのデザイン、ナイスアイデア！",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7661.JPG",
+              "fileName": "IMG_7661.JPG",
+              "caption": "IMG_7661"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7662.JPG",
+              "fileName": "IMG_7662.JPG",
+              "caption": "IMG_7662"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7663.JPG",
+              "fileName": "IMG_7663.JPG",
+              "caption": "IMG_7663"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7664.JPG",
+              "fileName": "IMG_7664.JPG",
+              "caption": "IMG_7664"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7665.JPG",
+              "fileName": "IMG_7665.JPG",
+              "caption": "IMG_7665"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7666.JPG",
+              "fileName": "IMG_7666.JPG",
+              "caption": "IMG_7666"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7667.JPG",
+              "fileName": "IMG_7667.JPG",
+              "caption": "IMG_7667"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7668.JPG",
+              "fileName": "IMG_7668.JPG",
+              "caption": "IMG_7668"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7669.JPG",
+              "fileName": "IMG_7669.JPG",
+              "caption": "IMG_7669"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7670.JPG",
+              "fileName": "IMG_7670.JPG",
+              "caption": "IMG_7670"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7671.JPG",
+              "fileName": "IMG_7671.JPG",
+              "caption": "IMG_7671"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7672.JPG",
+              "fileName": "IMG_7672.JPG",
+              "caption": "IMG_7672"
+            }
+          ]
+        },
+        {
+          "month": "4月–10月",
+          "title": "父 EXPOスタッフ",
+          "note": "スタッフ特典（グッズ先着購入）、ありがとう",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7487.JPG",
+              "fileName": "IMG_7487.JPG",
+              "caption": "IMG_7487"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7488.JPG",
+              "fileName": "IMG_7488.JPG",
+              "caption": "IMG_7488"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7024.JPG",
+              "fileName": "IMG_7024.JPG",
+              "caption": "IMG_7024"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7025.JPG",
+              "fileName": "IMG_7025.JPG",
+              "caption": "IMG_7025"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7026.JPG",
+              "fileName": "IMG_7026.JPG",
+              "caption": "IMG_7026"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7027.JPG",
+              "fileName": "IMG_7027.JPG",
+              "caption": "IMG_7027"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7028.JPG",
+              "fileName": "IMG_7028.JPG",
+              "caption": "IMG_7028"
+            }
+          ]
+        },
+        {
+          "month": "5月2日",
+          "title": "大地 誕生",
+          "note": "だいちも、はなも、としも、みんなよく頑張った！",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7673.JPG",
+              "fileName": "IMG_7673.JPG",
+              "caption": "IMG_7673"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7676.JPG",
+              "fileName": "IMG_7676.JPG",
+              "caption": "IMG_7676"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7678.JPG",
+              "fileName": "IMG_7678.JPG",
+              "caption": "IMG_7678"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7680.JPG",
+              "fileName": "IMG_7680.JPG",
+              "caption": "IMG_7680"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7681.JPG",
+              "fileName": "IMG_7681.JPG",
+              "caption": "IMG_7681"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7475.JPG",
+              "fileName": "IMG_7475.JPG",
+              "caption": "IMG_7475"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7476.JPG",
+              "fileName": "IMG_7476.JPG",
+              "caption": "IMG_7476"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7477.JPG",
+              "fileName": "IMG_7477.JPG",
+              "caption": "IMG_7477"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7478.JPG",
+              "fileName": "IMG_7478.JPG",
+              "caption": "IMG_7478"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7479.JPG",
+              "fileName": "IMG_7479.JPG",
+              "caption": "IMG_7479"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7480.JPG",
+              "fileName": "IMG_7480.JPG",
+              "caption": "IMG_7480"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7481.JPG",
+              "fileName": "IMG_7481.JPG",
+              "caption": "IMG_7481"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7482.JPG",
+              "fileName": "IMG_7482.JPG",
+              "caption": "IMG_7482"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7483.JPG",
+              "fileName": "IMG_7483.JPG",
+              "caption": "IMG_7483"
+            }
+          ]
+        },
+        {
+          "month": "11月",
+          "title": "ひろ フォトウェディング（別府）",
+          "note": "",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7694.JPG",
+              "fileName": "IMG_7694.JPG",
+              "caption": "IMG_7694"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7695.JPG",
+              "fileName": "IMG_7695.JPG",
+              "caption": "IMG_7695"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7696.JPG",
+              "fileName": "IMG_7696.JPG",
+              "caption": "IMG_7696"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7697.JPG",
+              "fileName": "IMG_7697.JPG",
+              "caption": "IMG_7697"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7698.JPG",
+              "fileName": "IMG_7698.JPG",
+              "caption": "IMG_7698"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7699.JPG",
+              "fileName": "IMG_7699.JPG",
+              "caption": "IMG_7699"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7700.JPG",
+              "fileName": "IMG_7700.JPG",
+              "caption": "IMG_7700"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7701.JPG",
+              "fileName": "IMG_7701.JPG",
+              "caption": "IMG_7701"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7702.JPG",
+              "fileName": "IMG_7702.JPG",
+              "caption": "IMG_7702"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7703.JPG",
+              "fileName": "IMG_7703.JPG",
+              "caption": "IMG_7703"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7704.JPG",
+              "fileName": "IMG_7704.JPG",
+              "caption": "IMG_7704"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7705.JPG",
+              "fileName": "IMG_7705.JPG",
+              "caption": "IMG_7705"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7706.JPG",
+              "fileName": "IMG_7706.JPG",
+              "caption": "IMG_7706"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7707.JPG",
+              "fileName": "IMG_7707.JPG",
+              "caption": "IMG_7707"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7708.JPG",
+              "fileName": "IMG_7708.JPG",
+              "caption": "IMG_7708"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7709.JPG",
+              "fileName": "IMG_7709.JPG",
+              "caption": "IMG_7709"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7710.JPG",
+              "fileName": "IMG_7710.JPG",
+              "caption": "IMG_7710"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7711.JPG",
+              "fileName": "IMG_7711.JPG",
+              "caption": "IMG_7711"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7712.JPG",
+              "fileName": "IMG_7712.JPG",
+              "caption": "IMG_7712"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7713.JPG",
+              "fileName": "IMG_7713.JPG",
+              "caption": "IMG_7713"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7714.JPG",
+              "fileName": "IMG_7714.JPG",
+              "caption": "IMG_7714"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7715.JPG",
+              "fileName": "IMG_7715.JPG",
+              "caption": "IMG_7715"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7716.JPG",
+              "fileName": "IMG_7716.JPG",
+              "caption": "IMG_7716"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7717.JPG",
+              "fileName": "IMG_7717.JPG",
+              "caption": "IMG_7717"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7718.JPG",
+              "fileName": "IMG_7718.JPG",
+              "caption": "IMG_7718"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7719.JPG",
+              "fileName": "IMG_7719.JPG",
+              "caption": "IMG_7719"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7720.JPG",
+              "fileName": "IMG_7720.JPG",
+              "caption": "IMG_7720"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7721.JPG",
+              "fileName": "IMG_7721.JPG",
+              "caption": "IMG_7721"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7722.JPG",
+              "fileName": "IMG_7722.JPG",
+              "caption": "IMG_7722"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "heading": "新しい家族の誕生と、東京集結・結婚40周年",
+      "events": [
+        {
+          "month": "2月",
+          "title": "瑠生 誕生",
+          "note": "母に似て頑固な逆子ちゃんでした",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7723.JPG",
+              "fileName": "IMG_7723.JPG",
+              "caption": "IMG_7723"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7724.JPG",
+              "fileName": "IMG_7724.JPG",
+              "caption": "IMG_7724"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7725.JPG",
+              "fileName": "IMG_7725.JPG",
+              "caption": "IMG_7725"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7726.JPG",
+              "fileName": "IMG_7726.JPG",
+              "caption": "IMG_7726"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7727.JPG",
+              "fileName": "IMG_7727.JPG",
+              "caption": "IMG_7727"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7728.JPG",
+              "fileName": "IMG_7728.JPG",
+              "caption": "IMG_7728"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7729.JPG",
+              "fileName": "IMG_7729.JPG",
+              "caption": "IMG_7729"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7730.JPG",
+              "fileName": "IMG_7730.JPG",
+              "caption": "IMG_7730"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7731.JPG",
+              "fileName": "IMG_7731.JPG",
+              "caption": "IMG_7731"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7732.JPG",
+              "fileName": "IMG_7732.JPG",
+              "caption": "IMG_7732"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7733.JPG",
+              "fileName": "IMG_7733.JPG",
+              "caption": "IMG_7733"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7734.JPG",
+              "fileName": "IMG_7734.JPG",
+              "caption": "IMG_7734"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7781.JPG",
+              "fileName": "IMG_7781.JPG",
+              "caption": "IMG_7781"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7782.JPG",
+              "fileName": "IMG_7782.JPG",
+              "caption": "IMG_7782"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7783.JPG",
+              "fileName": "IMG_7783.JPG",
+              "caption": "IMG_7783"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7784.JPG",
+              "fileName": "IMG_7784.JPG",
+              "caption": "IMG_7784"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7785.JPG",
+              "fileName": "IMG_7785.JPG",
+              "caption": "IMG_7785"
+            }
+          ]
+        },
+        {
+          "month": "7月",
+          "title": "母ラレーヌ卒業",
+          "note": "本当にお疲れさまでした",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7838.JPG",
+              "fileName": "IMG_7838.JPG",
+              "caption": "IMG_7838"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7839.JPG",
+              "fileName": "IMG_7839.JPG",
+              "caption": "IMG_7839"
+            }
+          ]
+        },
+        {
+          "month": "8月",
+          "title": "家族で東京集結",
+          "note": "夏に家族みんなで東京に集結した賑やかなひととき。",
+          "media": [
+            {
+              "type": "image",
+              "src": "img/IMG_7820.JPG",
+              "fileName": "IMG_7820.JPG",
+              "caption": "IMG_7820"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7821.JPG",
+              "fileName": "IMG_7821.JPG",
+              "caption": "IMG_7821"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7822.JPG",
+              "fileName": "IMG_7822.JPG",
+              "caption": "IMG_7822"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7823.JPG",
+              "fileName": "IMG_7823.JPG",
+              "caption": "IMG_7823"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7824.JPG",
+              "fileName": "IMG_7824.JPG",
+              "caption": "IMG_7824"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7825.JPG",
+              "fileName": "IMG_7825.JPG",
+              "caption": "IMG_7825"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7826.JPG",
+              "fileName": "IMG_7826.JPG",
+              "caption": "IMG_7826"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7827.JPG",
+              "fileName": "IMG_7827.JPG",
+              "caption": "IMG_7827"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7828.JPG",
+              "fileName": "IMG_7828.JPG",
+              "caption": "IMG_7828"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7829.JPG",
+              "fileName": "IMG_7829.JPG",
+              "caption": "IMG_7829"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7830.JPG",
+              "fileName": "IMG_7830.JPG",
+              "caption": "IMG_7830"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7831.JPG",
+              "fileName": "IMG_7831.JPG",
+              "caption": "IMG_7831"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7832.JPG",
+              "fileName": "IMG_7832.JPG",
+              "caption": "IMG_7832"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7833.JPG",
+              "fileName": "IMG_7833.JPG",
+              "caption": "IMG_7833"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7834.JPG",
+              "fileName": "IMG_7834.JPG",
+              "caption": "IMG_7834"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7835.JPG",
+              "fileName": "IMG_7835.JPG",
+              "caption": "IMG_7835"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7836.JPG",
+              "fileName": "IMG_7836.JPG",
+              "caption": "IMG_7836"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7837.JPG",
+              "fileName": "IMG_7837.JPG",
+              "caption": "IMG_7837"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7840.JPG",
+              "fileName": "IMG_7840.JPG",
+              "caption": "IMG_7840"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7841.JPG",
+              "fileName": "IMG_7841.JPG",
+              "caption": "IMG_7841"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7842.JPG",
+              "fileName": "IMG_7842.JPG",
+              "caption": "IMG_7842"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7843.JPG",
+              "fileName": "IMG_7843.JPG",
+              "caption": "IMG_7843"
+            },
+            {
+              "type": "image",
+              "src": "img/IMG_7844.JPG",
+              "fileName": "IMG_7844.JPG",
+              "caption": "IMG_7844"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": 1797031814003
+}</script>
+
+  <script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+   * 1. 設定とユーティリティ
+   * ===================================================================== */
+  const STORAGE_KEY = "film35mm_anniversary_v7";
+  const DEFAULT_PASSCODE = "1986";
+  const VIDEO_FILE_RE = /\.(mp4|mov|webm|m4v)$/i;
+  const IMAGE_FILE_RE = /\.(jpe?g|png|gif|webp|heic|heif|avif)$/i;
+
+  const $ = (id) => document.getElementById(id);
+  const clone = (obj) => JSON.parse(JSON.stringify(obj));
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function sanitizeFilename(name) {
+    const cleaned = String(name || "").replace(/[\\/:*?"<>|\s]+/g, "_").replace(/^_+|_+$/g, "");
+    return cleaned || "file_" + Date.now();
+  }
+
+  function normalizePasscode(value) {
+    return String(value || "")
+      .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+      .replace(/\s+/g, "")
+      .trim();
+  }
+
+  const isVideoSrc = (src) => VIDEO_FILE_RE.test(String(src || "").split(/[?#]/)[0]);
+
+  function svgPlaceholder(label, width, height) {
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +
+      `<rect width="${width}" height="${height}" fill="#22201e"/>` +
+      `<text x="${width / 2}" y="${height / 2}" fill="#b9935a" font-family="monospace" font-size="${Math.round(width / 32)}" text-anchor="middle">${label}</text></svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+  const PLACEHOLDER_SRC = svgPlaceholder("NO PHOTO", 900, 540);
+  const HERO_PLACEHOLDER_SRC = svgPlaceholder("35mm Family Archive", 800, 600);
+
+  /* 画像の読み込み失敗時は、一度だけプレースホルダーに差し替える */
+  document.addEventListener("error", (e) => {
+    const t = e.target;
+    if (t && t.tagName === "IMG" && !t.dataset.fallback) {
+      t.dataset.fallback = "1";
+      t.src = PLACEHOLDER_SRC;
+    }
+  }, true);
+
+  function setImgSrc(img, src) {
+    if (img.getAttribute("src") === src) return;
+    delete img.dataset.fallback;
+    img.src = src;
+  }
+
+  function clearMediaSrc(el) {
+    el.removeAttribute("src");
+    if (el.tagName === "VIDEO") el.load();
+  }
+
+  let toastTimer = null;
+  function showToast(message, duration) {
+    const banner = $("toastBanner");
+    $("toastText").textContent = message;
+    banner.classList.remove("opacity-0", "translate-y-2");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => banner.classList.add("opacity-0", "translate-y-2"), duration || 3800);
+  }
+
+  async function writeToHandle(fileHandle, data) {
+    const writable = await fileHandle.createWritable();
+    try {
+      await writable.write(data);
+    } finally {
+      await writable.close();
+    }
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  /* =====================================================================
+   * 2. サイトデータ（読み込み・自動保存）
+   *    写真・動画は「img/xxx.jpg」のような相対パスか外部URLだけを保持する。
+   *    Base64は一切埋め込まない。
+   * ===================================================================== */
+  const defaultData = JSON.parse($("initial-site-data").textContent);
+
+  const TEXT_KEYS = ["headerTitle", "heroTitle", "heroSubTitle", "heroLead", "heroPhoto",
+    "movieCaption", "movieSrc", "closingTitle", "closingBody", "footerText"];
+
+  function normalizeData(data) {
+    TEXT_KEYS.forEach((key) => { if (typeof data[key] !== "string") data[key] = ""; });
+    data.passcodes = Array.isArray(data.passcodes) ? data.passcodes : [];
+    data.years = Array.isArray(data.years) ? data.years : [];
+    data.years.forEach((year) => {
+      year.events = Array.isArray(year.events) ? year.events : [];
+      year.events.forEach((ev) => {
+        ev.media = (Array.isArray(ev.media) ? ev.media : []).filter((m) => m && typeof m.src === "string");
+      });
+    });
+    return data;
+  }
+
+  function loadSiteData() {
+    let best = clone(defaultData);
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && Array.isArray(saved.years) && (saved.updatedAt || 0) > (best.updatedAt || 0)) best = saved;
+    } catch (err) {
+      console.warn("保存データの読み込みに失敗しました:", err);
+    }
+    return normalizeData(best);
+  }
+
+  let siteData = loadSiteData();
+
+  /* blob:/data: が紛れ込んでも、保存時は必ず相対パスに置き換える */
+  function toPortablePath(src, folder, fallbackName) {
+    return /^(data|blob):/i.test(src || "") ? folder + "/" + sanitizeFilename(fallbackName) : src;
+  }
+
+  function buildSavableData() {
+    const data = clone(siteData);
+    data.heroPhoto = toPortablePath(data.heroPhoto, "img", "hero_cover.jpg");
+    data.movieSrc = toPortablePath(data.movieSrc, "video", "digest_movie.mp4");
+    data.years.forEach((year) => year.events.forEach((ev) => ev.media.forEach((item, i) => {
+      const isVideo = item.type === "video";
+      item.src = toPortablePath(item.src, isVideo ? "video" : "img", item.fileName || `media_${i + 1}${isVideo ? ".mp4" : ".jpg"}`);
+    })));
+    return data;
+  }
+
+  let saveTimer = null;
+
+  let storageWarned = false;
+
+  function persistLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(buildSavableData()));
+      return true;
+    } catch (err) {
+      console.warn("自動保存に失敗しました:", err);
+      if (!storageWarned) {
+        storageWarned = true;
+        showToast("⚠ このブラウザでは自動保存できません。編集後は必ず「HTMLを保存」を押してください", 9000);
+      }
+      return false;
+    }
+  }
+
+  function scheduleSave() {
+    siteData.updatedAt = Date.now();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { saveTimer = null; persistLocal(); }, 300);
+    markUnsavedHtml();
+  }
+
+  function flushSave() {
+    siteData.updatedAt = Date.now();
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    return persistLocal();
+  }
+
+  window.addEventListener("beforeunload", () => { if (saveTimer) flushSave(); });
+
+  /* =====================================================================
+   * 3. ローカルファイルの扱い（Base64を使わず、相対パスで管理）
+   * ===================================================================== */
+  const localMedia = Object.create(null); /* relPath -> { url, file, folder, fileName, synced } */
+  let siteDirHandle = null;               /* 連携中のサイトフォルダ（Chrome/Edgeのみ） */
+
+  const displaySrc = (src) => (localMedia[src] && localMedia[src].url) || src || "";
+
+  function registerLocalMedia(file, folder) {
+    const fileName = sanitizeFilename(file.name);
+    const relPath = folder + "/" + fileName;
+    if (localMedia[relPath]) {
+      try { URL.revokeObjectURL(localMedia[relPath].url); } catch (e) { /* noop */ }
+    }
+    localMedia[relPath] = { url: URL.createObjectURL(file), file, folder, fileName, synced: false };
+    return relPath;
+  }
+
+  async function copyToSiteFolder(relPath) {
+    const entry = localMedia[relPath];
+    if (!siteDirHandle || !entry) return false;
+    try {
+      const dir = await siteDirHandle.getDirectoryHandle(entry.folder, { create: true });
+      const fileHandle = await dir.getFileHandle(entry.fileName, { create: true });
+      await writeToHandle(fileHandle, entry.file);
+      entry.synced = true;
+      return true;
+    } catch (err) {
+      console.warn("フォルダへのコピーに失敗しました:", err);
+      return false;
+    }
+  }
+
+  /* ---------- 写真の縮小（公開時のファイル容量を小さくする） ---------- */
+  const MAX_IMAGE_EDGE = 1600;      /* 長辺の最大ピクセル数 */
+  const JPEG_QUALITY = 0.82;
+  const SHRINK_MIN_BYTES = 350 * 1024;
+
+  function loadImageElement(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("画像を読み込めません")); };
+      img.src = url;
+    });
+  }
+
+  /* 大きい写真を軽いJPEGに縮小する。縮小が不要・不可能な場合は null */
+  async function shrinkImage(file) {
+    if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) return null;
+    try {
+      const img = await loadImageElement(file);
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      const scale = Math.min(1, MAX_IMAGE_EDGE / Math.max(w, h));
+      if (scale === 1 && file.size < SHRINK_MIN_BYTES) return null;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", JPEG_QUALITY));
+      return blob && blob.size < file.size ? blob : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  const formatMB = (bytes) => (bytes / 1048576).toFixed(1) + "MB";
+
+  /* ファイルを選んで登録する。画像・動画以外は null。大きい写真は自動で縮小する */
+  async function addLocalFile(file) {
+    const isVideo = file.type.startsWith("video/") || VIDEO_FILE_RE.test(file.name);
+    const isImage = file.type.startsWith("image/") || IMAGE_FILE_RE.test(file.name);
+    if (!isVideo && !isImage) return null;
+
+    let upload = file;
+    if (isImage && !isVideo) {
+      const small = await shrinkImage(file);
+      if (small) upload = new File([small], file.name.replace(/\.[^/.]+$/, "") + ".jpg", { type: "image/jpeg" });
+    }
+    const relPath = registerLocalMedia(upload, isVideo ? "video" : "img");
+    const synced = await copyToSiteFolder(relPath);
+    return {
+      type: isVideo ? "video" : "image",
+      src: relPath,
+      fileName: localMedia[relPath].fileName,
+      caption: file.name.replace(/\.[^/.]+$/, ""),
+      synced,
+      heic: /\.(heic|heif)$/i.test(file.name),
+      bytesBefore: file.size,
+      bytesAfter: upload.size
+    };
+  }
+
+  /* 連携フォルダの img/ にある写真（JPEG）を、まとめて縮小して上書きする */
+  async function shrinkFolderImages() {
+    if (!siteDirHandle) { showToast("先に「サイト用フォルダを選択して自動連携する」を行ってください"); return; }
+    if (!window.confirm("連携フォルダの img/ にあるJPEG写真を、軽いサイズ（長辺1600px）に縮小して上書きします。\n\n元の写真が他の場所に無い場合は、先にバックアップを取ってください。\n実行しますか？")) return;
+    let dir;
+    try {
+      dir = await siteDirHandle.getDirectoryHandle("img");
+    } catch (err) {
+      showToast("連携フォルダの中に img/ フォルダがありません");
+      return;
+    }
+    const targets = [];
+    for await (const [name, handle] of dir.entries()) {
+      if (handle.kind === "file" && /\.jpe?g$/i.test(name)) targets.push(handle);
+    }
+    let done = 0, skipped = 0, failed = 0, before = 0, after = 0;
+    for (let i = 0; i < targets.length; i++) {
+      showToast(`縮小中… ${i + 1} / ${targets.length}`, 2500);
+      try {
+        const file = await targets[i].getFile();
+        const small = await shrinkImage(file);
+        if (!small) { skipped++; continue; }
+        await writeToHandle(targets[i], small);
+        before += file.size;
+        after += small.size;
+        done++;
+      } catch (err) {
+        console.warn("縮小に失敗:", targets[i].name, err);
+        failed++;
+      }
+    }
+    showToast(`img/ の写真 ${targets.length}枚を確認：${done}枚を縮小（${formatMB(before)} → ${formatMB(after)}）、${skipped}枚は小さいのでそのまま` + (failed ? `、${failed}枚は失敗` : ""), 12000);
+  }
+
+  function usedSources() {
+    const used = new Set();
+    if (siteData.heroPhoto) used.add(siteData.heroPhoto);
+    if (siteData.movieSrc) used.add(siteData.movieSrc);
+    siteData.years.forEach((y) => y.events.forEach((ev) => ev.media.forEach((m) => used.add(m.src))));
+    return used;
+  }
+
+  /* 使用中なのに、まだサイトフォルダへコピーされていないファイル */
+  function pendingMedia() {
+    const used = usedSources();
+    return Object.keys(localMedia).filter((k) => used.has(k) && !localMedia[k].synced).map((k) => localMedia[k]);
+  }
+
+  async function downloadPendingMedia() {
+    const list = pendingMedia();
+    if (list.length === 0) { showToast("未コピーのファイルはありません"); return; }
+    for (const entry of list) {
+      downloadBlob(entry.file, entry.fileName);
+      await new Promise((resolve) => setTimeout(resolve, 400));
+    }
+    showToast(`${list.length}件をダウンロードしました。ダウンロードフォルダから img/・video/ フォルダへ移動してください`);
+  }
+
+  async function linkSiteFolder() {
+    try {
+      siteDirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+      let copied = 0;
+      for (const relPath of Object.keys(localMedia)) {
+        if (await copyToSiteFolder(relPath)) copied++;
+      }
+      refreshEditor();
+      showToast(`フォルダ「${siteDirHandle.name}」と連携しました` + (copied ? `（${copied}件を自動コピー）` : ""));
+    } catch (err) {
+      if (err && err.name !== "AbortError") {
+        console.warn("フォルダ連携エラー:", err);
+        let reason;
+        if (window.self !== window.top) {
+          reason = "プレビュー（埋め込み表示）の中では使えません。index.html をChromeで直接開いてください";
+        } else if (err.name === "NotAllowedError") {
+          reason = "フォルダへの書き込みが許可されませんでした。もう一度選び、確認画面で「変更を保存」を許可してください";
+        } else if (err.name === "SecurityError") {
+          reason = "このフォルダは選べません。デスクトップやドキュメント直下ではなく、専用のサブフォルダを作って選んでください";
+        } else {
+          reason = "エラー: " + err.name + (err.message ? "（" + err.message + "）" : "");
+        }
+        showToast("フォルダ連携を開始できませんでした。" + reason, 12000);
+      }
+    }
+  }
+
+  /* =====================================================================
+   * 4. 画面の描画
+   * ===================================================================== */
+  const timelineContainer = $("timelineContainer");
+  let renderTimer = null;
+
+  function renderSoon() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(renderAll, 250);
+  }
+
+  function renderAll() {
+    clearTimeout(renderTimer);
+    renderTimer = null;
+    const scrollY = window.scrollY;
+    renderTexts();
+    renderYearNav();
+    renderTimeline();
+    applyMovie();
+    if (!document.body.classList.contains("locked")) observeReveals();
+    updateScrollSpy(true);
+    if (Math.abs(window.scrollY - scrollY) > 2) window.scrollTo({ top: scrollY, behavior: "instant" });
+  }
+
+  function renderTexts() {
+    $("headerTitle").textContent = siteData.headerTitle;
+    $("heroTitle").textContent = siteData.heroTitle;
+    $("heroSubTitle").textContent = siteData.heroSubTitle;
+    $("heroLead").innerHTML = escapeHtml(siteData.heroLead).replace(/\n/g, "<br>");
+    $("movieCaption").textContent = siteData.movieCaption;
+    $("closingTitle").textContent = siteData.closingTitle;
+    $("closingBody").textContent = siteData.closingBody;
+    $("footerText").textContent = siteData.footerText;
+    $("hintPasscode").textContent = effectivePasscodes()[0];
+    setImgSrc($("heroPhotoImg"), displaySrc(siteData.heroPhoto) || HERO_PLACEHOLDER_SRC);
+  }
+
+  function renderYearNav() {
+    $("yearNavBar").innerHTML = siteData.years.map((year) => `
+      <a href="#year-${escapeHtml(year.year)}" class="px-2 py-1 rounded font-monoFilm text-xs font-bold text-film-muted hover:text-white hover:bg-film-darkroom transition shrink-0">${escapeHtml(year.year)}</a>
+    `).join("");
+  }
+
+  /* 各イベントの表紙ブロック（写真未登録なら追加ボタン） */
+  function coverBlockHtml(ev, y, e, year) {
+    const media = ev.media;
+    const total = media.length;
+    const cover = media[0];
+    if (!cover) {
+      return `
+        <div class="rounded-xl border border-dashed border-film-border bg-film-paper/80 p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-film-muted">
+          <span>まだ写真・動画が登録されていません（複数枚追加すると代表1枚が表紙になります）</span>
+          <button type="button" data-quick-edit data-y="${y}" data-e="${e}" class="px-3.5 py-1.5 rounded-lg bg-film-darkroom hover:bg-film-ruby text-white font-medium transition cursor-pointer shrink-0">
+            ＋ 写真・動画を追加
+          </button>
+        </div>`;
+    }
+    const extra = total - 1;
+    const frameLabel = `${String(y + 1).padStart(2, "0")}-${e + 1}A`;
+    const badge = extra > 0
+      ? `<span class="px-2.5 py-1 rounded-md bg-film-ruby text-white font-monoFilm text-[11px] font-bold shadow-md">+${extra}枚（全${total}枚）</span>`
+      : `<span class="px-2 py-0.5 rounded bg-black/75 text-white/90 font-monoFilm text-[10px]">全1枚</span>`;
+    const guide = extra > 0 ? `クリックして全${total}枚を見る ⤢` : "クリックして拡大表示 ⤢";
+    const src = escapeHtml(displaySrc(cover.src));
+    const thumb = cover.type === "video"
+      ? `<video src="${src}" muted playsinline preload="metadata" class="w-full h-full object-cover"></video>
+         <div class="absolute inset-0 flex items-center justify-center bg-black/30">
+           <span class="w-12 h-12 rounded-full bg-film-ruby/90 text-white flex items-center justify-center text-lg shadow-lg">▶</span>
+         </div>`
+      : `<img src="${src}" alt="${escapeHtml(ev.title)}" loading="lazy" class="film-still-img w-full h-full object-cover">`;
+    return `
+      <div class="max-w-2xl">
+        <div class="film-cover-card event-cover-trigger bg-film-strip p-3 rounded-xl border border-black/25 shadow-sm hover:shadow-md transition cursor-pointer group" data-gallery data-y="${y}" data-e="${e}">
+          <div class="flex items-center justify-between font-monoFilm text-[11px] text-film-amber px-0.5 pb-2">
+            <span>▶ COVER FRAME ${escapeHtml(frameLabel)}</span>
+            <span>${escapeHtml(year.year)}.${escapeHtml(ev.month)}</span>
+          </div>
+          <div class="relative aspect-[16/10] rounded-lg overflow-hidden bg-black">
+            ${thumb}
+            <div class="absolute top-2.5 right-2.5 z-10">${badge}</div>
+            <div class="absolute bottom-2.5 right-2.5 z-10 px-3 py-1 rounded-lg bg-film-darkroom/90 group-hover:bg-film-ruby text-white font-sansJp text-[11px] font-medium transition shadow">${guide}</div>
+          </div>
+          <div class="pt-2.5 px-0.5 flex items-center justify-between gap-2">
+            <p class="text-xs text-film-paper/95 leading-relaxed truncate">${escapeHtml(ev.title)}</p>
+            ${extra > 0 ? `<span class="shrink-0 font-monoFilm text-[10px] text-film-amber">GALLERY →</span>` : ""}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function eventHtml(ev, y, e, year) {
+    const total = ev.media.length;
+    return `
+      <section class="bg-film-paper/65 border border-film-border rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="px-3 py-1 rounded-md bg-film-ruby text-white text-xs font-bold tracking-wider">${escapeHtml(ev.month)}</span>
+            <span class="font-monoFilm text-xs text-film-muted">EVENT ${String(e + 1).padStart(2, "0")}</span>
+            <h4 class="font-serifJp text-base sm:text-lg font-semibold text-film-ink">${escapeHtml(ev.title)}</h4>
+          </div>
+          <div class="flex items-center gap-3 self-start sm:self-auto">
+            <button type="button" data-quick-edit data-y="${y}" data-e="${e}" class="font-sansJp text-[11px] text-film-muted hover:text-film-ruby underline underline-offset-2 cursor-pointer">＋ 写真追加・編集</button>
+            ${total > 0 ? `<button type="button" data-gallery data-y="${y}" data-e="${e}" class="event-cover-trigger font-monoFilm text-[11px] text-film-ruby hover:underline font-bold cursor-pointer">OPEN GALLERY (${total} ${total === 1 ? "ITEM" : "ITEMS"}) →</button>` : ""}
+          </div>
+        </div>
+        ${ev.note ? `<p class="text-xs sm:text-sm text-film-ink/80 mb-5 leading-relaxed pl-3 border-l-2 border-film-amber">${escapeHtml(ev.note)}</p>` : ""}
+        ${coverBlockHtml(ev, y, e, year)}
+      </section>`;
+  }
+
+  function renderTimeline() {
+    const revealed = document.body.classList.contains("locked") ? "" : " is-visible";
+    timelineContainer.innerHTML = siteData.years.map((year, y) => `
+      <article id="year-${escapeHtml(year.year)}" class="reel-reveal scroll-mt-24 bg-film-sheet border border-film-border rounded-2xl shadow-sm overflow-hidden${revealed}">
+        <div class="sprocket-rail"><div class="sprocket-holes"></div></div>
+        <div class="p-6 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 mb-6 border-b border-film-border">
+            <div class="flex items-baseline gap-3.5 flex-wrap">
+              <span class="font-monoFilm text-xs font-bold tracking-widest text-film-ruby bg-film-paper border border-film-border px-2.5 py-1 rounded">REEL ${String(y + 1).padStart(2, "0")} / ${escapeHtml(year.year)}</span>
+              <h3 class="font-serifJp text-lg sm:text-xl font-semibold text-film-ink">${escapeHtml(year.heading)}</h3>
+            </div>
+            <span class="font-serifEn text-3xl sm:text-4xl font-semibold text-film-ink">${escapeHtml(year.year)}</span>
+          </div>
+          <div class="space-y-6">
+            ${year.events.map((ev, e) => eventHtml(ev, y, e, year)).join("")}
+          </div>
+        </div>
+        <div class="sprocket-rail"><div class="sprocket-holes"></div></div>
+      </article>
+    `).join("");
+  }
+
+  timelineContainer.addEventListener("click", (e) => {
+    const edit = e.target.closest("[data-quick-edit]");
+    if (edit) { openEditor(+edit.dataset.y, +edit.dataset.e); return; }
+    const gallery = e.target.closest("[data-gallery]");
+    if (gallery) openGallery(+gallery.dataset.y, +gallery.dataset.e, 0);
+  });
+
+  /* ---------- スクロール連動 ---------- */
+  let revealObserver = null;
+
+  function observeReveals() {
+    if (revealObserver) revealObserver.disconnect();
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll(".reel-reveal").forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reel-reveal:not(.is-visible)").forEach((el) => revealObserver.observe(el));
+  }
+
+  let spyActive = "";
+
+  function updateScrollSpy(force) {
+    if (document.body.classList.contains("locked")) return;
+    const header = document.querySelector("header");
+    const line = (header ? header.offsetHeight : 60) + 60;
+    const targets = ["movie-section"].concat(siteData.years.map((y) => "year-" + y.year), ["closing-section"]);
+
+    let active = "#" + targets[0];
+    targets.forEach((id) => {
+      const el = $(id);
+      if (el && el.getBoundingClientRect().top <= line) active = "#" + id;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = "#closing-section";
+    if (force !== true && active === spyActive) return;
+    spyActive = active;
+
+    const nav = document.querySelector("header nav");
+    let activeLink = null;
+    document.querySelectorAll("header nav a[href^='#']").forEach((a) => {
+      const on = a.getAttribute("href") === active;
+      a.classList.toggle("nav-active", on);
+      if (on) activeLink = a;
+    });
+    if (nav && activeLink) {
+      const left = activeLink.offsetLeft - nav.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2;
+      nav.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
+  }
+  window.addEventListener("scroll", () => updateScrollSpy(), { passive: true });
+  window.addEventListener("resize", () => updateScrollSpy(true));
+
+  /* =====================================================================
+   * 5. ライトボックス
+   * ===================================================================== */
+  const lightbox = $("lightbox");
+  const lightboxImg = $("lightboxImg");
+  const lightboxVideo = $("lightboxVideo");
+  let gallery = { items: [], index: 0 };
+
+  function openGallery(y, e, index) {
+    const year = siteData.years[y];
+    const ev = year.events[e];
+    if (!ev.media.length) return;
+    gallery = { items: ev.media, index: index || 0 };
+    $("lightboxBadge").textContent = `${year.year}年 ${ev.month}`;
+    $("lightboxEventTitle").textContent = ev.title;
+    lightbox.classList.remove("hidden");
+    lightbox.classList.add("flex");
+    document.body.style.overflow = "hidden";
+    showGalleryItem();
+  }
+
+  function showGalleryItem() {
+    const item = gallery.items[gallery.index];
+    const src = displaySrc(item.src);
+    lightboxVideo.pause();
+    if (item.type === "video") {
+      clearMediaSrc(lightboxImg);
+      lightboxImg.classList.add("hidden");
+      lightboxVideo.src = src;
+      lightboxVideo.classList.remove("hidden");
+    } else {
+      clearMediaSrc(lightboxVideo);
+      lightboxVideo.classList.add("hidden");
+      setImgSrc(lightboxImg, src);
+      lightboxImg.classList.remove("hidden");
+    }
+    $("lightboxCaption").textContent = item.caption || "";
+    $("lightboxCounter").textContent = `${gallery.index + 1} / ${gallery.items.length}`;
+    const multiple = gallery.items.length > 1;
+    $("lightboxPrev").style.display = multiple ? "block" : "none";
+    $("lightboxNext").style.display = multiple ? "block" : "none";
+    $("lightboxThumbStrip").innerHTML = gallery.items.map((m, i) => `
+      <button type="button" data-thumb="${i}" class="shrink-0 w-14 h-14 rounded overflow-hidden border-2 ${i === gallery.index ? "border-film-amber" : "border-transparent opacity-60"} cursor-pointer">
+        ${m.type === "video"
+          ? `<video src="${escapeHtml(displaySrc(m.src))}" muted preload="metadata" class="w-full h-full object-cover"></video>`
+          : `<img src="${escapeHtml(displaySrc(m.src))}" alt="" class="w-full h-full object-cover">`}
+      </button>`).join("");
+  }
+
+  function stepGallery(step) {
+    const n = gallery.items.length;
+    gallery.index = (gallery.index + step + n) % n;
+    showGalleryItem();
+  }
+
+  function closeLightbox() {
+    lightboxVideo.pause();
+    clearMediaSrc(lightboxVideo);
+    clearMediaSrc(lightboxImg);
+    lightbox.classList.add("hidden");
+    lightbox.classList.remove("flex");
+    document.body.style.overflow = "";
+  }
+
+  $("lightboxClose").addEventListener("click", closeLightbox);
+  $("lightboxPrev").addEventListener("click", () => stepGallery(-1));
+  $("lightboxNext").addEventListener("click", () => stepGallery(1));
+  $("lightboxThumbStrip").addEventListener("click", (e) => {
+    const thumb = e.target.closest("[data-thumb]");
+    if (thumb) { gallery.index = +thumb.dataset.thumb; showGalleryItem(); }
+  });
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.classList.contains("hidden")) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft" && gallery.items.length > 1) stepGallery(-1);
+    else if (e.key === "ArrowRight" && gallery.items.length > 1) stepGallery(1);
+  });
+
+  /* =====================================================================
+   * 6. REEL 00（全体ダイジェスト動画）
+   * ===================================================================== */
+  const anniversaryVideo = $("anniversaryVideo");
+  const moviePlaceholder = $("moviePlaceholder");
+  const videoStatusLabel = $("videoStatusLabel");
+  let movieFailedSrc = null;
+
+  function showMoviePlaceholder(label) {
+    anniversaryVideo.classList.add("hidden");
+    moviePlaceholder.classList.remove("hidden");
+    videoStatusLabel.textContent = label;
+  }
+
+  function applyMovie() {
+    const rel = siteData.movieSrc;
+    if (!rel) {
+      if (anniversaryVideo.getAttribute("src")) { anniversaryVideo.pause(); clearMediaSrc(anniversaryVideo); }
+      showMoviePlaceholder("STATUS: NO REEL LOADED");
+      return;
+    }
+    const src = displaySrc(rel);
+    if (movieFailedSrc === src) { showMoviePlaceholder(`STATUS: FILE NOT FOUND (${rel})`); return; }
+    if (anniversaryVideo.getAttribute("src") !== src) anniversaryVideo.setAttribute("src", src);
+    anniversaryVideo.classList.remove("hidden");
+    moviePlaceholder.classList.add("hidden");
+    videoStatusLabel.textContent = `STATUS: REEL LOADED (${rel})`;
+  }
+
+  anniversaryVideo.addEventListener("error", () => {
+    const current = anniversaryVideo.getAttribute("src");
+    if (!current) return;
+    movieFailedSrc = current;
+    applyMovie();
+  });
+
+  async function setMovieFile(file) {
+    if (!file) return;
+    if (!(file.type.startsWith("video/") || VIDEO_FILE_RE.test(file.name))) {
+      showToast("MP4・MOV・WebMなどの動画ファイルを選択してください");
+      return;
+    }
+    const relPath = registerLocalMedia(file, "video");
+    movieFailedSrc = null;
+    siteData.movieSrc = relPath;
+    scheduleSave();
+    applyMovie();
+    const synced = await copyToSiteFolder(relPath);
+    const name = localMedia[relPath].fileName;
+    showToast(synced
+      ? `REEL 00 に「${name}」を設定し、video/ フォルダへ自動コピーしました`
+      : `REEL 00 に「${name}」を設定しました（公開時は video/${name} に配置してください）`);
+    refreshEditor();
+  }
+
+  const movieDropZone = $("movieDropZone");
+  ["dragenter", "dragover"].forEach((type) => movieDropZone.addEventListener(type, (e) => {
+    e.preventDefault();
+    movieDropZone.classList.add("ring-2", "ring-film-amber");
+  }));
+  ["dragleave", "drop"].forEach((type) => movieDropZone.addEventListener(type, (e) => {
+    e.preventDefault();
+    movieDropZone.classList.remove("ring-2", "ring-film-amber");
+  }));
+  movieDropZone.addEventListener("drop", (e) => setMovieFile(e.dataTransfer.files[0]));
+  [$("quickVideoInput"), $("quickVideoReplaceInput")].forEach((input) => {
+    input.addEventListener("change", () => { const f = input.files[0]; input.value = ""; setMovieFile(f); });
+  });
+  $("openEditorFromMovie").addEventListener("click", () => openEditor());
+
+  /* =====================================================================
+   * 7. パスコードロック
+   * ===================================================================== */
+  const gate = $("passcodeGate");
+
+  function effectivePasscodes() {
+    const list = siteData.passcodes.map(normalizePasscode).filter(Boolean);
+    return list.length ? list : [DEFAULT_PASSCODE];
+  }
+
+  function unlockSite(message) {
+    gate.classList.add("opacity-0", "pointer-events-none");
+    document.body.classList.remove("locked");
+    setTimeout(() => { gate.style.display = "none"; }, 450);
+    renderAll();
+    if (message) showToast(message);
+  }
+
+  function lockSite() {
+    gate.style.display = "flex";
+    requestAnimationFrame(() => gate.classList.remove("opacity-0", "pointer-events-none"));
+    document.body.classList.add("locked");
+    $("passcodeInput").value = "";
+    $("gateError").textContent = "";
+  }
+
+  $("passcodeForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = normalizePasscode($("passcodeInput").value);
+    if (effectivePasscodes().includes(input)) {
+      unlockSite("ようこそ。フィルムアーカイブへ");
+    } else {
+      $("gateError").textContent = "パスコードが一致しません。もう一度お試しください。";
+      $("passcodeInput").select();
+    }
+  });
+  $("previewUnlockBtn").addEventListener("click", () => unlockSite("プレビュー確認用にロックを解除しました"));
+  $("relockBtn").addEventListener("click", lockSite);
+
+  /* =====================================================================
+   * 8. 編集ドロワー
+   * ===================================================================== */
+  const editorDrawer = $("editorDrawer");
+  const editorBody = $("editorBody");
+
+  const INPUT_CLS = "w-full bg-film-paper border border-film-border rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-film-ruby";
+  const BTN_MINI = "px-2 py-1 rounded border border-film-border text-[11px] hover:border-film-ruby hover:text-film-ruby transition cursor-pointer disabled:opacity-30 disabled:cursor-default";
+  const BOX_CLS = "bg-film-sheet border border-film-border rounded-xl p-4 space-y-3";
+
+  /* 要素に付ける位置情報: data-y / data-e / data-m */
+  const at = (y, e, m) => `data-y="${y}"` + (e != null ? ` data-e="${e}"` : "") + (m != null ? ` data-m="${m}"` : "");
+
+  function orderButtons(action, pos, isFirst, isLast) {
+    return `
+      <button type="button" data-action="${action}" data-dir="-1" ${pos} ${isFirst ? "disabled" : ""} class="${BTN_MINI}" aria-label="前へ">↑</button>
+      <button type="button" data-action="${action}" data-dir="1" ${pos} ${isLast ? "disabled" : ""} class="${BTN_MINI}" aria-label="後へ">↓</button>`;
+  }
+
+  function folderSyncHtml() {
+    const supported = typeof window.showDirectoryPicker === "function";
+    const pending = pendingMedia().length;
+    return `
+      <section class="bg-film-darkroom text-film-paper rounded-xl p-4 space-y-2">
+        <h3 class="font-monoFilm text-[11px] tracking-widest text-film-amber">FOLDER SYNC</h3>
+        <p class="text-[11px] leading-relaxed text-film-paper/80">
+          写真・動画はHTMLに埋め込まず、<strong>img/</strong>・<strong>video/</strong> フォルダのファイルを参照します（ファイルが重くなりません）。
+          ${supported
+            ? "サイト用フォルダを連携すると、選んだ写真・動画の自動コピーと index.html の上書き保存ができます。"
+            : "このブラウザではフォルダ連携が使えないため、選んだファイルは手動で img/・video/ に置いてください。"}
+        </p>
+        ${supported ? `
+          <button type="button" data-action="link-folder" class="w-full py-2 px-3 rounded-lg bg-film-amber text-film-darkroom text-xs font-bold hover:opacity-90 transition cursor-pointer">
+            ${siteDirHandle ? "📂 連携中：「" + escapeHtml(siteDirHandle.name) + "」（変更する）" : "📂 サイト用フォルダを選択して自動連携する"}
+          </button>` : ""}
+        ${siteDirHandle ? `
+          <button type="button" data-action="shrink-folder" class="w-full py-2 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition cursor-pointer">🗜 img/ の写真をまとめて軽くする（公開用に縮小）</button>` : ""}
+        ${pending > 0 ? `
+          <p class="text-[11px] text-film-amber leading-relaxed">⚠ 新しく選んだ ${pending} 件は、まだ img/・video/ に入っていません。</p>
+          <button type="button" data-action="download-pending" class="w-full py-2 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition cursor-pointer">⬇ 未コピーのファイルをダウンロード（${pending}件）</button>` : ""}
+      </section>`;
+  }
+
+  function basicHtml() {
+    const field = (label, key, tag) => `
+      <label class="block">
+        <span class="block text-[11px] text-film-muted mb-1">${label}</span>
+        ${tag === "textarea"
+          ? `<textarea data-bind="${key}" rows="3" class="${INPUT_CLS}">${escapeHtml(siteData[key])}</textarea>`
+          : `<input type="text" data-bind="${key}" value="${escapeHtml(siteData[key])}" class="${INPUT_CLS}">`}
+      </label>`;
+    return `
+      <section class="${BOX_CLS}">
+        <h3 class="font-monoFilm text-[11px] tracking-widest text-film-ruby">BASIC</h3>
+        ${field("サイトの見出し（ヘッダー）", "headerTitle")}
+        ${field("メインタイトル", "heroTitle")}
+        ${field("サブタイトル", "heroSubTitle")}
+        ${field("リード文", "heroLead", "textarea")}
+        ${field("パスコード（複数はカンマ区切り）", "passcodesCsv")}
+        <div>
+          <span class="block text-[11px] text-film-muted mb-1">メイン写真（パスまたはURL）</span>
+          <input type="text" data-bind="heroPhoto" value="${escapeHtml(siteData.heroPhoto)}" placeholder="img/xxx.jpg または https://..." class="${INPUT_CLS}">
+          <input type="file" accept="image/*" data-action="hero-file" class="w-full text-xs mt-2">
+        </div>
+      </section>`;
+  }
+
+  function videoHtml() {
+    return `
+      <section class="${BOX_CLS}">
+        <h3 class="font-monoFilm text-[11px] tracking-widest text-film-ruby">REEL 00 / DIGEST MOVIE</h3>
+        <label class="block">
+          <span class="block text-[11px] text-film-muted mb-1">キャプション</span>
+          <input type="text" data-bind="movieCaption" value="${escapeHtml(siteData.movieCaption)}" class="${INPUT_CLS}">
+        </label>
+        <div>
+          <span class="block text-[11px] text-film-muted mb-1">全体ダイジェスト動画を選択</span>
+          <input type="file" accept="video/*" data-action="movie-file" class="w-full text-xs">
+          <p class="mt-1 font-monoFilm text-[10px] text-film-muted">現在: ${escapeHtml(siteData.movieSrc || "未設定")}</p>
+        </div>
+      </section>`;
+  }
+
+  function mediaHtml(item, y, e, m, total) {
+    const pos = at(y, e, m);
+    const src = escapeHtml(displaySrc(item.src));
+    const thumb = item.type === "video"
+      ? `<video src="${src}" muted preload="metadata" class="w-full h-full object-cover"></video>`
+      : `<img src="${src}" alt="" loading="lazy" class="w-full h-full object-cover">`;
+    return `
+      <div class="flex gap-2 items-start bg-film-sheet border border-film-border rounded-lg p-2">
+        <div class="w-16 h-16 shrink-0 rounded overflow-hidden bg-black">${thumb}</div>
+        <div class="flex-1 min-w-0 space-y-1.5">
+          <input type="text" data-field="caption" ${pos} value="${escapeHtml(item.caption)}" placeholder="キャプション" class="${INPUT_CLS}">
+          <p class="font-monoFilm text-[10px] text-film-muted truncate">${escapeHtml(item.src)}</p>
+          <div class="flex flex-wrap items-center gap-1">
+            ${orderButtons("move-media", pos, m === 0, m === total - 1)}
+            <button type="button" data-action="make-cover" ${pos} ${m === 0 ? "disabled" : ""} class="${BTN_MINI}">表紙にする</button>
+            ${item.type === "image" ? `<button type="button" data-action="edit-image" ${pos} class="${BTN_MINI}">回転・切抜</button>` : ""}
+            <label class="${BTN_MINI}">差替<input type="file" accept="${item.type === "video" ? "video/*" : "image/*"}" data-action="replace-file" ${pos} class="hidden"></label>
+            <button type="button" data-action="del-media" ${pos} class="${BTN_MINI} text-red-700">削除</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function eventEditorHtml(ev, y, e, total) {
+    const pos = at(y, e);
+    return `
+      <div id="editor-event-${y}-${e}" class="bg-film-paper/75 border border-film-border rounded-xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="font-monoFilm text-[11px] font-bold text-film-ink">EVENT ${String(e + 1).padStart(2, "0")}</span>
+            ${total > 1 ? orderButtons("move-event", pos, e === 0, e === total - 1) : ""}
+          </div>
+          ${total > 1 ? `<button type="button" data-action="del-event" ${pos} class="text-[11px] text-red-700 hover:underline cursor-pointer">このイベントを削除</button>` : ""}
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input type="text" data-field="month" ${pos} value="${escapeHtml(ev.month)}" placeholder="時期" class="${INPUT_CLS}">
+          <input type="text" data-field="title" ${pos} value="${escapeHtml(ev.title)}" placeholder="タイトル" class="${INPUT_CLS} col-span-2">
+        </div>
+        <textarea data-field="note" ${pos} rows="3" placeholder="メモ" class="${INPUT_CLS}">${escapeHtml(ev.note)}</textarea>
+
+        <div class="space-y-1.5">
+          <span class="block text-[11px] text-film-muted">写真・動画（${ev.media.length}件）</span>
+          ${ev.media.map((item, m) => mediaHtml(item, y, e, m, ev.media.length)).join("")}
+          <label class="block w-full text-center py-2 rounded-lg border border-dashed border-film-border text-xs text-film-muted hover:border-film-ruby hover:text-film-ruby transition cursor-pointer">
+            ＋ パソコン/スマホから写真・動画を追加（複数選択可）
+            <input type="file" accept="image/*,video/*" multiple data-action="add-files" ${pos} class="hidden">
+          </label>
+          <div data-url-row class="flex gap-1.5">
+            <input type="text" inputmode="url" data-url-input placeholder="または 画像・動画のURL（https://…）" class="${INPUT_CLS}">
+            <button type="button" data-action="add-url" ${pos} class="${BTN_MINI} shrink-0">追加</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function yearEditorHtml(year, y) {
+    return `
+      <section id="editor-year-${y}" class="${BOX_CLS}">
+        <div class="flex items-baseline gap-2">
+          <span class="font-monoFilm text-sm font-bold text-film-ruby">${escapeHtml(year.year)}</span>
+          <input type="text" data-field="heading" ${at(y)} value="${escapeHtml(year.heading)}" class="${INPUT_CLS}">
+        </div>
+        ${year.events.map((ev, e) => eventEditorHtml(ev, y, e, year.events.length)).join("")}
+        <button type="button" data-action="add-event" ${at(y)} class="w-full py-2 rounded-lg border border-film-border text-xs hover:border-film-ruby hover:text-film-ruby transition cursor-pointer">＋ ${escapeHtml(year.year)} にイベントを追加</button>
+      </section>`;
+  }
+
+  function closingHtml() {
+    return `
+      <section class="${BOX_CLS}">
+        <h3 class="font-monoFilm text-[11px] tracking-widest text-film-ruby">CLOSING</h3>
+        <input type="text" data-bind="closingTitle" value="${escapeHtml(siteData.closingTitle)}" class="${INPUT_CLS}">
+        <textarea data-bind="closingBody" rows="4" class="${INPUT_CLS}">${escapeHtml(siteData.closingBody)}</textarea>
+        <input type="text" data-bind="footerText" value="${escapeHtml(siteData.footerText)}" class="${INPUT_CLS}">
+      </section>`;
+  }
+
+  /* 保存がうまく動かない原因を、画面上で確認できるようにする */
+  function checkEnvironment() {
+    let inFrame = false;
+    try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+    let storageOk = true;
+    try {
+      localStorage.setItem("__check", "1");
+      localStorage.removeItem("__check");
+    } catch (e) { storageOk = false; }
+    return {
+      inFrame,
+      storageOk,
+      canPickFile: typeof window.showSaveFilePicker === "function",
+      canPickFolder: typeof window.showDirectoryPicker === "function",
+      protocol: location.protocol
+    };
+  }
+
+  function environmentHtml() {
+    const env = checkEnvironment();
+    const problems = [];
+    if (env.inFrame) problems.push("プレビュー（埋め込み表示）の中で開かれています。ここでは保存・フォルダ連携が動きません。index.html をパソコンに保存し、<strong>Chromeで直接開いて</strong>ください。");
+    if (!env.storageOk) problems.push("このブラウザでは自動保存（ブラウザ内への一時保存）が使えません。編集後は必ず「HTMLを保存」を押し、ページを閉じる前にファイルを確認してください。");
+    if (!env.canPickFile && !env.inFrame) problems.push("このブラウザでは、保存先を選ぶ画面は出ません。「HTMLを保存」を押すと index.html がダウンロードされます（ダウンロードフォルダを確認してください）。");
+    if (problems.length === 0) {
+      return `<p class="rounded-lg border border-film-border bg-film-sheet px-3 py-2 text-[11px] text-film-muted leading-relaxed">✅ 保存環境チェック：問題ありません${env.canPickFolder ? "（フォルダ連携も利用できます）" : ""}</p>`;
+    }
+    return `<div class="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-[11px] text-red-800 leading-relaxed space-y-1">
+      <p class="font-bold">⚠ 保存環境チェック</p>
+      ${problems.map((t) => `<p>・${t}</p>`).join("")}
+    </div>`;
+  }
+
+  function buildEditor() {
+    editorBody.innerHTML = environmentHtml() + folderSyncHtml() + basicHtml() + videoHtml() +
+      siteData.years.map(yearEditorHtml).join("") + closingHtml();
+    const csv = editorBody.querySelector('[data-bind="passcodesCsv"]');
+    if (csv) csv.value = siteData.passcodes.join(", ");
+  }
+
+  function refreshEditor() {
+    if (!editorDrawer.classList.contains("open")) return;
+    const top = editorBody.scrollTop;
+    buildEditor();
+    editorBody.scrollTop = top;
+  }
+
+  function openEditor(y, e) {
+    buildEditor();
+    editorDrawer.classList.add("open");
+    document.body.classList.add("editing");
+    if (Number.isInteger(y)) {
+      const target = $(Number.isInteger(e) ? `editor-event-${y}-${e}` : `editor-year-${y}`);
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+        target.classList.add("ring-2", "ring-film-amber");
+        setTimeout(() => target.classList.remove("ring-2", "ring-film-amber"), 1600);
+      }
+    }
+  }
+
+  function closeEditor() {
+    commitEditorInputs();
+    editorDrawer.classList.remove("open");
+    document.body.classList.remove("editing");
+  }
+
+  /* ---------- 入力欄 → siteData ---------- */
+  function syncFieldFromInput(el) {
+    const value = el.value;
+    if (el.dataset.bind) {
+      if (el.dataset.bind === "passcodesCsv") {
+        siteData.passcodes = value.split(",").map((s) => s.trim()).filter(Boolean);
+      } else {
+        siteData[el.dataset.bind] = value;
+      }
+    } else if (el.dataset.field) {
+      const year = siteData.years[+el.dataset.y];
+      if (!year) return;
+      if (el.dataset.field === "heading") {
+        year.heading = value;
+      } else {
+        const ev = year.events[+el.dataset.e];
+        if (!ev) return;
+        if (el.dataset.field === "caption") {
+          if (ev.media[+el.dataset.m]) ev.media[+el.dataset.m].caption = value;
+        } else {
+          ev[el.dataset.field] = value;
+        }
+      }
+    }
+  }
+
+  function commitEditorInputs() {
+    editorBody.querySelectorAll("[data-bind], [data-field]").forEach(syncFieldFromInput);
+  }
+
+  editorBody.addEventListener("input", (e) => {
+    const t = e.target;
+    if (!t.dataset.bind && !t.dataset.field) return;
+    syncFieldFromInput(t);
+    scheduleSave();
+    renderSoon();
+  });
+
+  /* ---------- ボタン操作 ---------- */
+  const pos = (t) => ({ y: +t.dataset.y, e: +t.dataset.e, m: +t.dataset.m, dir: +t.dataset.dir });
+
+  function applyChange(message) {
+    scheduleSave();
+    renderAll();
+    refreshEditor();
+    if (message) showToast(message);
+  }
+
+  function swap(list, from, to) {
+    if (to < 0 || to >= list.length) return false;
+    [list[from], list[to]] = [list[to], list[from]];
+    return true;
+  }
+
+  async function addFilesToEvent(files, y, e) {
+    const media = siteData.years[y].events[e].media;
+    const sorted = files.slice().sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    let images = 0, videos = 0, copied = 0, heic = false, before = 0, after = 0;
+    for (const file of sorted) {
+      const added = await addLocalFile(file);
+      if (!added) continue;
+      media.push({ type: added.type, src: added.src, fileName: added.fileName, caption: added.caption });
+      if (added.type === "video") videos++; else images++;
+      if (added.synced) copied++;
+      if (added.heic) heic = true;
+      if (added.type === "image") { before += added.bytesBefore; after += added.bytesAfter; }
+    }
+    if (images + videos === 0) { showToast("画像または動画ファイルを選択してください"); return; }
+    let message = `写真${images}枚・動画${videos}本を追加しました`;
+    message += copied ? `（${copied}件を自動コピー済み）` : "（公開時は img/・video/ に配置してください）";
+    if (before - after > 100 * 1024) message += `／写真を軽く縮小しました（${formatMB(before)} → ${formatMB(after)}）`;
+    if (heic) message += " ※HEIC形式はChrome等では表示されません。JPEGに変換してください";
+    applyChange(message);
+  }
+
+  function addMediaByUrl(y, e, url) {
+    const trimmed = url.trim();
+    if (!/^https?:\/\//i.test(trimmed)) { showToast("https:// から始まるURLを入力してください"); return false; }
+    const last = decodeURIComponent(trimmed.split(/[?#]/)[0].split("/").pop() || "");
+    siteData.years[y].events[e].media.push({
+      type: isVideoSrc(trimmed) ? "video" : "image",
+      src: trimmed,
+      fileName: "",
+      caption: last.replace(/\.[^/.]+$/, "")
+    });
+    applyChange("URLから追加しました");
+    return true;
+  }
+
+  const clickActions = {
+    "link-folder": () => linkSiteFolder(),
+    "download-pending": () => downloadPendingMedia(),
+    "shrink-folder": () => shrinkFolderImages(),
+
+    "add-event"(t) {
+      const { y } = pos(t);
+      siteData.years[y].events.push({ month: "記念月", title: "新しいイベントのタイトル", note: "", media: [] });
+      applyChange("イベントを追加しました");
+    },
+    "move-event"(t) {
+      const { y, e, dir } = pos(t);
+      if (swap(siteData.years[y].events, e, e + dir)) applyChange();
+    },
+    "del-event"(t) {
+      const { y, e } = pos(t);
+      if (!window.confirm("このイベントを削除します。よろしいですか？")) return;
+      siteData.years[y].events.splice(e, 1);
+      applyChange("イベントを削除しました");
+    },
+
+    "move-media"(t) {
+      const { y, e, m, dir } = pos(t);
+      if (swap(siteData.years[y].events[e].media, m, m + dir)) applyChange();
+    },
+    "make-cover"(t) {
+      const { y, e, m } = pos(t);
+      const media = siteData.years[y].events[e].media;
+      media.unshift(media.splice(m, 1)[0]);
+      applyChange("表紙に設定しました");
+    },
+    "del-media"(t) {
+      const { y, e, m } = pos(t);
+      siteData.years[y].events[e].media.splice(m, 1);
+      applyChange("削除しました");
+    },
+    "edit-image"(t) {
+      const { y, e, m } = pos(t);
+      openImageEditor(y, e, m);
+    },
+    "add-url"(t) {
+      const { y, e } = pos(t);
+      const input = t.closest("[data-url-row]").querySelector("[data-url-input]");
+      if (addMediaByUrl(y, e, input.value)) input.value = "";
+    }
+  };
+
+  editorBody.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-action]");
+    if (!t || t.tagName === "INPUT") return;
+    const handler = clickActions[t.dataset.action];
+    if (handler) handler(t);
+  });
+
+  const changeActions = {
+    "add-files": (t, files) => addFilesToEvent(files, +t.dataset.y, +t.dataset.e),
+    async "replace-file"(t, files) {
+      const { y, e, m } = pos(t);
+      const added = await addLocalFile(files[0]);
+      if (!added) { showToast("画像または動画ファイルを選択してください"); return; }
+      const item = siteData.years[y].events[e].media[m];
+      Object.assign(item, { type: added.type, src: added.src, fileName: added.fileName });
+      applyChange("ファイルを差し替えました");
+    },
+    async "hero-file"(t, files) {
+      const added = await addLocalFile(files[0]);
+      if (!added || added.type !== "image") { showToast("画像ファイルを選択してください"); return; }
+      siteData.heroPhoto = added.src;
+      applyChange("メイン写真を設定しました" + (added.synced ? "" : "（公開時は " + added.src + " に配置してください）"));
+    },
+    "movie-file": (t, files) => setMovieFile(files[0])
+  };
+
+  editorBody.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.type !== "file" || !changeActions[t.dataset.action]) return;
+    const files = Array.from(t.files);
+    t.value = "";
+    if (files.length) changeActions[t.dataset.action](t, files);
+  });
+
+  $("fabEdit").addEventListener("click", () => openEditor());
+  $("editorClose").addEventListener("click", closeEditor);
+
+  /* =====================================================================
+   * 9. 画像の回転・切り抜き
+   * ===================================================================== */
+  function openImageEditor(y, e, m) {
+    const item = siteData.years[y].events[e].media[m];
+    const overlay = document.createElement("div");
+    overlay.className = "fixed inset-0 z-[9999] bg-black/85 flex flex-col items-center justify-center p-4 gap-3";
+    overlay.innerHTML = `
+      <canvas data-role="canvas" class="max-w-full max-h-[70vh] bg-black"></canvas>
+      <div class="flex flex-wrap justify-center gap-2 text-xs">
+        <button type="button" data-a="left" class="px-3 py-1.5 rounded bg-white/15 text-white cursor-pointer">⟲ 左へ回転</button>
+        <button type="button" data-a="right" class="px-3 py-1.5 rounded bg-white/15 text-white cursor-pointer">⟳ 右へ回転</button>
+        <button type="button" data-a="crop43" class="px-3 py-1.5 rounded bg-white/15 text-white cursor-pointer">4:3に切抜</button>
+        <button type="button" data-a="crop11" class="px-3 py-1.5 rounded bg-white/15 text-white cursor-pointer">1:1に切抜</button>
+        <button type="button" data-a="reset" class="px-3 py-1.5 rounded bg-white/15 text-white cursor-pointer">元に戻す</button>
+      </div>
+      <div class="flex gap-2 text-sm">
+        <button type="button" data-a="cancel" class="px-4 py-2 rounded bg-white/20 text-white cursor-pointer">キャンセル</button>
+        <button type="button" data-a="save" class="px-4 py-2 rounded bg-film-amber text-film-darkroom font-bold cursor-pointer">この内容で保存</button>
+      </div>`;
+    document.body.appendChild(overlay);
+
+    const view = overlay.querySelector("[data-role=canvas]");
+    const q = (a) => overlay.querySelector(`[data-a=${a}]`);
+    let original = null;
+    let work = null;
+    let changed = false;
+
+    const makeCanvas = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
+    const copyCanvas = (src) => { const c = makeCanvas(src.width, src.height); c.getContext("2d").drawImage(src, 0, 0); return c; };
+    const redraw = () => {
+      view.width = work.width;
+      view.height = work.height;
+      view.getContext("2d").drawImage(work, 0, 0);
+    };
+    const rotate = (dir) => {
+      const c = makeCanvas(work.height, work.width);
+      const ctx = c.getContext("2d");
+      ctx.translate(c.width / 2, c.height / 2);
+      ctx.rotate(dir * Math.PI / 2);
+      ctx.drawImage(work, -work.width / 2, -work.height / 2);
+      work = c; changed = true; redraw();
+    };
+    const crop = (ratio) => {
+      let w = work.width, h = Math.round(w / ratio);
+      if (h > work.height) { h = work.height; w = Math.round(h * ratio); }
+      const c = makeCanvas(w, h);
+      c.getContext("2d").drawImage(work, (work.width - w) / 2, (work.height - h) / 2, w, h, 0, 0, w, h);
+      work = c; changed = true; redraw();
+    };
+    const close = () => overlay.remove();
+
+    const img = new Image();
+    img.onload = () => {
+      original = makeCanvas(img.naturalWidth, img.naturalHeight);
+      original.getContext("2d").drawImage(img, 0, 0);
+      work = copyCanvas(original);
+      redraw();
+    };
+    img.onerror = () => { showToast("画像を読み込めませんでした"); close(); };
+    img.src = displaySrc(item.src);
+
+    q("left").addEventListener("click", () => work && rotate(-1));
+    q("right").addEventListener("click", () => work && rotate(1));
+    q("crop43").addEventListener("click", () => work && crop(4 / 3));
+    q("crop11").addEventListener("click", () => work && crop(1));
+    q("reset").addEventListener("click", () => { if (original) { work = copyCanvas(original); changed = false; redraw(); } });
+    q("cancel").addEventListener("click", close);
+    q("save").addEventListener("click", () => {
+      if (!work || !changed) { close(); return; }
+      try {
+        work.toBlob(async (blob) => {
+          if (!blob) { showToast("画像の書き出しに失敗しました"); return; }
+          const base = sanitizeFilename((item.fileName || item.src.split("/").pop() || "photo").replace(/\.[^/.]+$/, "").replace(/_edited$/, ""));
+          const edited = new File([blob], `${base}_edited.jpg`, { type: "image/jpeg" });
+          const smaller = await shrinkImage(edited);
+          const file = smaller ? new File([smaller], edited.name, { type: "image/jpeg" }) : edited;
+          const relPath = registerLocalMedia(file, "img");
+          Object.assign(item, { type: "image", src: relPath, fileName: localMedia[relPath].fileName });
+          const synced = await copyToSiteFolder(relPath);
+          close();
+          applyChange(synced
+            ? "編集した写真を保存し、img/ フォルダへ自動コピーしました"
+            : `編集した写真を反映しました（${file.name} を img/ に配置するには、フォルダ連携か「未コピーのファイルをダウンロード」を使ってください）`);
+        }, "image/jpeg", 0.92);
+      } catch (err) {
+        console.warn("画像の書き出しに失敗しました:", err);
+        showToast("この画像はブラウザの制限で直接編集できません。「差替」で同じ写真を選び直してから編集してください");
+      }
+    });
+  }
+
+  /* =====================================================================
+   * 10. HTMLの保存（書き出し）
+   * ===================================================================== */
+  const downloadHtmlBtn = $("downloadHtmlBtn");
+  let isSavingHtml = false;
+  let savedFileHandle = null;
+  let lastExportHtml = "";
+
+  function setSaveStatus(message, kind) {
+    const el = $("saveStatus");
+    el.textContent = message || "";
+    el.className = "text-[11px] leading-snug min-h-[18px] " + (
+      kind === "ok" ? "rounded-lg border border-film-ruby/40 bg-film-ruby/5 px-3 py-2 text-film-ruby font-medium"
+      : kind === "warn" ? "rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-red-700 font-medium"
+      : "text-film-muted");
+  }
+
+  const SAVE_BUTTON_LABEL = downloadHtmlBtn.textContent.trim();
+
+  function setSaveBusy(busy) {
+    isSavingHtml = busy;
+    downloadHtmlBtn.disabled = busy;
+    downloadHtmlBtn.textContent = busy ? "保存中…" : SAVE_BUTTON_LABEL;
+  }
+
+  function timeStamp() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
+  function markUnsavedHtml() {
+    if (!isSavingHtml) setSaveStatus("● 変更はこのブラウザに自動保存済みです。公開用のHTMLに反映するには下のボタンで保存してください。", "muted");
+  }
+
+  function pendingNote() {
+    const n = pendingMedia().length;
+    return n > 0 ? `（新しく選んだ写真・動画${n}件は別途 img/・video/ へのコピーが必要です）` : "";
+  }
+
+  /* 現在の画面から、公開用の index.html の文字列を作る */
+  function buildExportHtml(data) {
+    const doc = document.documentElement.cloneNode(true);
+    const q = (sel) => doc.querySelector(sel);
+
+    q("#initial-site-data").textContent = JSON.stringify(data, null, 2).replace(/</g, "\\u003c");
+
+    /* 実行時に作り直される部分は空にする */
+    ["timelineContainer", "yearNavBar", "editorBody", "lightboxThumbStrip", "saveStatus", "gateError"].forEach((id) => {
+      const el = q("#" + id);
+      if (el) el.innerHTML = "";
+    });
+    /* Tailwind CDNが実行時に生成するCSSは、ファイルを軽くするため書き出さない */
+    doc.querySelectorAll("style").forEach((st) => {
+      if (st.textContent.trim().startsWith("*, ::before")) st.remove();
+    });
+    doc.querySelectorAll('a[download][href^="blob:"]').forEach((a) => a.remove());
+
+    ["lightboxImg", "lightboxVideo", "anniversaryVideo", "heroPhotoImg"].forEach((id) => {
+      const el = q("#" + id);
+      if (el) { el.removeAttribute("src"); el.removeAttribute("data-fallback"); }
+    });
+    ["lightboxBadge", "lightboxEventTitle", "lightboxCounter", "lightboxCaption"].forEach((id) => { q("#" + id).textContent = ""; });
+    q("#lightbox").classList.add("hidden");
+    q("#lightbox").classList.remove("flex");
+    q("#anniversaryVideo").classList.add("hidden");
+    q("#moviePlaceholder").classList.remove("hidden");
+    q("#videoStatusLabel").textContent = "STATUS: NO REEL LOADED";
+    q("#editorDrawer").classList.remove("open");
+    q("body").classList.remove("editing");
+    q("#toastBanner").classList.add("opacity-0", "translate-y-2");
+    q("#toastText").textContent = "";
+    const saveBtnClone = q("#downloadHtmlBtn");
+    saveBtnClone.removeAttribute("disabled");
+    saveBtnClone.textContent = SAVE_BUTTON_LABEL;
+    q("#passcodeInput").removeAttribute("value");
+    q("#passcodeGate").classList.remove("opacity-0", "pointer-events-none");
+    q("#passcodeGate").style.display = "flex";
+    q("body").classList.add("locked");
+    q("body").style.overflow = "";
+    doc.querySelectorAll("header nav a.nav-active").forEach((a) => a.classList.remove("nav-active"));
+
+    return "<!DOCTYPE html>\n" + doc.outerHTML;
+  }
+
+  async function ensureWritePermission(handle) {
+    if (typeof handle.queryPermission !== "function") return true;
+    const opts = { mode: "readwrite" };
+    if ((await handle.queryPermission(opts)) === "granted") return true;
+    if ((await handle.requestPermission(opts)) === "granted") return true;
+    throw new Error("書き込みが許可されませんでした");
+  }
+
+  async function copyLastExportHtml() {
+    try {
+      await navigator.clipboard.writeText(lastExportHtml);
+      showToast("HTML全文をコピーしました。メモ帳などに貼り付けて index.html として保存してください");
+    } catch (err) {
+      const ta = document.createElement("textarea");
+      ta.value = lastExportHtml;
+      ta.readOnly = true;
+      ta.className = "w-full h-28 mt-1 border border-film-border rounded p-1 font-monoFilm text-[10px]";
+      $("saveStatus").appendChild(ta);
+      ta.focus();
+      ta.select();
+      showToast("下の欄の内容をすべてコピーして index.html として保存してください");
+    }
+  }
+
+  function showDownloadNotice(message) {
+    showToast(message);
+    const el = $("saveStatus");
+    el.className = "text-[11px] leading-snug space-y-1.5";
+    el.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "text-film-ruby font-medium";
+    p.textContent = message;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "underline underline-offset-2 text-film-muted hover:text-film-ruby cursor-pointer";
+    btn.textContent = "ファイルが保存されない場合：HTMLをコピーする";
+    btn.addEventListener("click", copyLastExportHtml);
+    el.append(p, btn);
+  }
+
+  function reportSaved(message) {
+    const full = `✅ ${timeStamp()} ` + message + pendingNote();
+    showToast(full);
+    setSaveStatus(full, "ok");
+  }
+
+  async function saveHtml() {
+    if (isSavingHtml) return;
+    setSaveBusy(true);
+    setSaveStatus("保存しています…", "muted");
+
+    let html;
+    let pickerPromise = null;
+
+    /* ここまでは await を挟まず同期で実行する（ユーザー操作の有効時間内に保存を開始するため） */
+    try {
+      commitEditorInputs();
+      renderAll();
+      flushSave();
+      html = buildExportHtml(buildSavableData());
+      lastExportHtml = html;
+      if (!siteDirHandle && !savedFileHandle && typeof window.showSaveFilePicker === "function") {
+        try {
+          pickerPromise = window.showSaveFilePicker({
+            suggestedName: "index.html",
+            types: [{ description: "HTML", accept: { "text/html": [".html", ".htm"] } }]
+          });
+        } catch (err) { pickerPromise = null; }
+      }
+    } catch (err) {
+      console.error("書き出しデータの作成に失敗:", err);
+      const msg = "保存用データの作成に失敗しました: " + (err && err.message ? err.message : "不明なエラー");
+      showToast(msg);
+      setSaveStatus(msg, "warn");
+      setSaveBusy(false);
+      return;
+    }
+
+    try {
+      if (siteDirHandle) {
+        try {
+          await ensureWritePermission(siteDirHandle);
+          const fileHandle = await siteDirHandle.getFileHandle("index.html", { create: true });
+          await writeToHandle(fileHandle, html);
+          reportSaved(`💾 連携フォルダ「${siteDirHandle.name}/index.html」に保存しました`);
+          return;
+        } catch (err) {
+          console.warn("フォルダへの直接保存に失敗。ダウンロードに切り替えます:", err);
+          siteDirHandle = null;
+          refreshEditor();
+        }
+      } else if (savedFileHandle) {
+        try {
+          await ensureWritePermission(savedFileHandle);
+          await writeToHandle(savedFileHandle, html);
+          reportSaved(`💾 「${savedFileHandle.name}」に上書き保存しました`);
+          return;
+        } catch (err) {
+          console.warn("上書き保存に失敗。ダウンロードに切り替えます:", err);
+          savedFileHandle = null;
+        }
+      } else if (pickerPromise) {
+        try {
+          const handle = await pickerPromise;
+          await writeToHandle(handle, html);
+          savedFileHandle = handle;
+          reportSaved(`💾 「${handle.name}」に保存しました。次回からは同じファイルに上書き保存されます`);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") { setSaveStatus("保存をキャンセルしました。", "muted"); return; }
+          console.warn("保存ダイアログが使えないため、ダウンロードに切り替えます:", err);
+        }
+      }
+      downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "index.html");
+      showDownloadNotice(`💾 ${timeStamp()} index.html のダウンロードを開始しました。ダウンロードフォルダをご確認ください。何も保存されない場合は、下の「HTMLをコピー」をお使いください。` + pendingNote());
+    } catch (err) {
+      console.error("保存処理でエラー:", err);
+      const msg = "保存処理中にエラーが発生しました: " + (err && err.message ? err.message : "不明なエラー");
+      showToast(msg);
+      setSaveStatus(msg, "warn");
+    } finally {
+      setSaveBusy(false);
+    }
+  }
+
+  downloadHtmlBtn.disabled = false;
+  downloadHtmlBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    saveHtml();
+  });
+
+  $("copyHtmlBtn").addEventListener("click", () => {
+    try {
+      commitEditorInputs();
+      renderAll();
+      flushSave();
+      lastExportHtml = buildExportHtml(buildSavableData());
+    } catch (err) {
+      showToast("HTMLの作成に失敗しました: " + (err && err.message ? err.message : "不明なエラー"));
+      return;
+    }
+    copyLastExportHtml();
+  });
+
+  $("resetDefaultBtn").addEventListener("click", () => {
+    if (!window.confirm("このブラウザに自動保存されている編集内容を破棄し、最後に保存したHTMLの内容に戻します。よろしいですか？")) return;
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* noop */ }
+    siteData = normalizeData(clone(defaultData));
+    siteData.updatedAt = Date.now();
+    renderAll();
+    buildEditor();
+    showToast("最後に保存したHTMLの内容に戻しました");
+  });
+
+  /* =====================================================================
+   * 11. 起動
+   * ===================================================================== */
+  renderAll();
+})();
+
+  </script>
+
+
+</body></html>
