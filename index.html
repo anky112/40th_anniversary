@@ -384,7 +384,7 @@
             40th Anniversary Digest Movie
           </h2>
         </div>
-        <p id="movieCaption" class="text-xs text-film-muted">子どもたちからのサンクスムービー</p>
+        <p id="movieCaption" class="text-xs text-film-muted"></p>
       </div>
 
       <div id="movieDropZone" class="bg-film-darkroom rounded-2xl overflow-hidden shadow-lg border border-black/30 reel-reveal is-visible">
@@ -491,10 +491,10 @@
 
       <div class="px-4 sm:px-6 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 shrink-0">
         <div class="flex items-center gap-2.5 flex-wrap">
-          <span id="lightboxBadge" class="font-monoFilm text-xs text-film-amber font-bold tracking-wider"></span>
-          <h3 id="lightboxEventTitle" class="font-serifJp text-sm sm:text-base font-semibold text-white"></h3>
+          <span id="lightboxBadge" class="font-monoFilm text-xs text-film-amber font-bold tracking-wider">2025年 5月2日</span>
+          <h3 id="lightboxEventTitle" class="font-serifJp text-sm sm:text-base font-semibold text-white">大地 誕生</h3>
         </div>
-        <span id="lightboxCounter" class="font-monoFilm text-xs text-film-amber bg-black/50 border border-film-amber/30 px-2.5 py-0.5 rounded"></span>
+        <span id="lightboxCounter" class="font-monoFilm text-xs text-film-amber bg-black/50 border border-film-amber/30 px-2.5 py-0.5 rounded">1 / 16</span>
       </div>
 
       <div class="relative flex-1 min-h-0 bg-black flex items-center justify-center p-2 sm:p-4 select-none">
@@ -513,7 +513,7 @@
       </div>
 
       <div class="px-4 sm:px-6 py-2.5 bg-film-darkroom/90 border-t border-white/10 shrink-0">
-        <p id="lightboxCaption" class="text-xs sm:text-sm text-film-paper text-center min-h-[20px]"></p>
+        <p id="lightboxCaption" class="text-xs sm:text-sm text-film-paper text-center min-h-[20px]">IMG_7673</p>
       </div>
 
       <div id="lightboxThumbStripWrapper" class="bg-film-darkroom px-4 sm:px-6 py-3 border-t border-white/10 shrink-0">
@@ -554,7 +554,9 @@
         ※ 編集内容はこのブラウザに自動保存されます。<strong>サイトに公開するには、下のボタンで保存したindex.htmlをサーバーへ上げ直してください。</strong>
       </p>
       <div id="saveStatus" role="status" aria-live="polite" class="text-[11px] leading-snug min-h-[18px] text-film-muted"></div>
-      <button type="button" id="downloadHtmlBtn" class="w-full py-3 px-4 rounded-xl bg-film-ruby hover:bg-[#621b24] text-white text-xs sm:text-sm font-medium tracking-wider transition cursor-pointer">💾 変更を反映してHTMLを保存</button>
+      <button type="button" id="downloadHtmlBtn" class="w-full py-3 px-4 rounded-xl bg-film-ruby hover:bg-[#621b24] text-white text-xs sm:text-sm font-medium tracking-wider transition cursor-pointer">
+        💾 変更を反映してHTMLを保存
+      </button>
       <button type="button" id="copyHtmlBtn" class="text-[11px] text-film-muted underline underline-offset-2 hover:text-film-ruby cursor-pointer">うまく保存できない場合：HTML全文をコピーする</button>
       <button type="button" id="resetDefaultBtn" class="w-full py-2 px-3 rounded-xl bg-transparent hover:bg-film-paper text-film-muted text-xs transition cursor-pointer">
         最後に保存したHTMLの内容に戻す
@@ -2857,7 +2859,7 @@
       ]
     }
   ],
-  "updatedAt": 1797031814003
+  "updatedAt": 1797004091189
 }</script>
 
   <script>
@@ -2908,15 +2910,22 @@
   /* 画像の読み込み失敗時は、一度だけプレースホルダーに差し替える */
   document.addEventListener("error", (e) => {
     const t = e.target;
-    if (t && t.tagName === "IMG" && !t.dataset.fallback) {
-      t.dataset.fallback = "1";
-      t.src = PLACEHOLDER_SRC;
+    if (!t || t.tagName !== "IMG" || t.dataset.fallback) return;
+    const src = t.getAttribute("src") || "";
+    /* GitHub Pagesなどは大文字・小文字を区別する。.JPG と .jpg を取り違えていても表示できるよう、一度だけ入れ替えて試す */
+    if (!t.dataset.triedCase && /^(?![a-z]+:)[^?#]*\.jpe?g$/i.test(src)) {
+      t.dataset.triedCase = "1";
+      t.src = src.replace(/\.[A-Za-z]+$/, (ext) => (ext === ext.toUpperCase() ? ext.toLowerCase() : ext.toUpperCase()));
+      return;
     }
+    t.dataset.fallback = "1";
+    t.src = PLACEHOLDER_SRC;
   }, true);
 
   function setImgSrc(img, src) {
     if (img.getAttribute("src") === src) return;
     delete img.dataset.fallback;
+    delete img.dataset.triedCase;
     img.src = src;
   }
 
@@ -4343,6 +4352,5 @@
 })();
 
   </script>
-
 
 </body></html>
