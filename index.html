@@ -491,10 +491,10 @@
 
       <div class="px-4 sm:px-6 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 shrink-0">
         <div class="flex items-center gap-2.5 flex-wrap">
-          <span id="lightboxBadge" class="font-monoFilm text-xs text-film-amber font-bold tracking-wider">2025年 5月2日</span>
-          <h3 id="lightboxEventTitle" class="font-serifJp text-sm sm:text-base font-semibold text-white">大地 誕生</h3>
+          <span id="lightboxBadge" class="font-monoFilm text-xs text-film-amber font-bold tracking-wider"></span>
+          <h3 id="lightboxEventTitle" class="font-serifJp text-sm sm:text-base font-semibold text-white"></h3>
         </div>
-        <span id="lightboxCounter" class="font-monoFilm text-xs text-film-amber bg-black/50 border border-film-amber/30 px-2.5 py-0.5 rounded">1 / 16</span>
+        <span id="lightboxCounter" class="font-monoFilm text-xs text-film-amber bg-black/50 border border-film-amber/30 px-2.5 py-0.5 rounded"></span>
       </div>
 
       <div class="relative flex-1 min-h-0 bg-black flex items-center justify-center p-2 sm:p-4 select-none">
@@ -513,13 +513,13 @@
       </div>
 
       <div class="px-4 sm:px-6 py-2.5 bg-film-darkroom/90 border-t border-white/10 shrink-0">
-        <p id="lightboxCaption" class="text-xs sm:text-sm text-film-paper text-center min-h-[20px]">IMG_7673</p>
+        <p id="lightboxCaption" class="text-xs sm:text-sm text-film-paper text-center min-h-[20px]"></p>
       </div>
 
       <div id="lightboxThumbStripWrapper" class="bg-film-darkroom px-4 sm:px-6 py-3 border-t border-white/10 shrink-0">
         <div class="flex items-center justify-between font-monoFilm text-[10px] text-white/55 mb-2">
           <span>EVENT CONTACT SHEET（サムネイルをクリックして切替）</span>
-          <span id="lightboxThumbCountLabel">全16枚</span>
+          <span id="lightboxThumbCountLabel"></span>
         </div>
         <div id="lightboxThumbStrip" class="flex items-center gap-2.5 overflow-x-auto pb-1"></div>
       </div>
@@ -2907,25 +2907,58 @@
   const PLACEHOLDER_SRC = svgPlaceholder("NO PHOTO", 900, 540);
   const HERO_PLACEHOLDER_SRC = svgPlaceholder("35mm Family Archive", 800, 600);
 
-  /* 画像の読み込み失敗時は、一度だけプレースホルダーに差し替える */
+  /* ---------- 写真・動画のパスが多少ずれていても表示できるようにする ----------
+   * GitHub Pagesなどは大文字・小文字を区別し、フォルダ構成の違い（img/ の有無）でも見つからなくなる。
+   * 見つからないときは、次の候補を順に試す：
+   *   ①拡張子の大文字小文字を入れ替え ②フォルダ名を外す（サイト直下） ③その両方
+   */
+  const resolvedPaths = Object.create(null); /* 元のパス -> 実際に読み込めたパス */
+
+  function swapExtCase(path) {
+    return path.replace(/\.[A-Za-z0-9]+$/, (ext) => (ext === ext.toUpperCase() ? ext.toLowerCase() : ext.toUpperCase()));
+  }
+
+  function fallbackCandidates(src) {
+    if (!src || /^[a-z][a-z0-9+.-]*:/i.test(src) || src.startsWith("//")) return [];
+    const flat = src.replace(/^.*\//, "");
+    const list = [swapExtCase(src)];
+    if (flat !== src) list.push(flat, swapExtCase(flat));
+    return list.filter((c, i) => c !== src && list.indexOf(c) === i);
+  }
+
+  /* 画像の読み込み失敗時は、代わりの候補を順に試し、全て失敗したらプレースホルダーに差し替える */
   document.addEventListener("error", (e) => {
     const t = e.target;
     if (!t || t.tagName !== "IMG" || t.dataset.fallback) return;
-    const src = t.getAttribute("src") || "";
-    /* GitHub Pagesなどは大文字・小文字を区別する。.JPG と .jpg を取り違えていても表示できるよう、一度だけ入れ替えて試す */
-    if (!t.dataset.triedCase && /^(?![a-z]+:)[^?#]*\.jpe?g$/i.test(src)) {
-      t.dataset.triedCase = "1";
-      t.src = src.replace(/\.[A-Za-z]+$/, (ext) => (ext === ext.toUpperCase() ? ext.toLowerCase() : ext.toUpperCase()));
+    const origin = t.dataset.origin || t.getAttribute("src") || "";
+    t.dataset.origin = origin;
+    const tried = JSON.parse(t.dataset.tried || "[]");
+    const next = fallbackCandidates(origin).find((c) => !tried.includes(c));
+    if (next) {
+      tried.push(next);
+      t.dataset.tried = JSON.stringify(tried);
+      t.src = next;
       return;
     }
     t.dataset.fallback = "1";
+    resolvedPaths[origin] = PLACEHOLDER_SRC; /* 見つからなかったことも覚え、再描画のたびに探し直さない */
     t.src = PLACEHOLDER_SRC;
   }, true);
 
+  /* 代わりの候補で読み込めたら覚えておき、次回から最初にそのパスを使う */
+  document.addEventListener("load", (e) => {
+    const t = e.target;
+    if (t && t.tagName === "IMG" && t.dataset.origin && !t.dataset.fallback) {
+      const current = t.getAttribute("src");
+      if (current && current !== t.dataset.origin) resolvedPaths[t.dataset.origin] = current;
+    }
+  }, true);
+
   function setImgSrc(img, src) {
-    if (img.getAttribute("src") === src) return;
+    if (img.getAttribute("src") === src || img.dataset.origin === src) return;
     delete img.dataset.fallback;
-    delete img.dataset.triedCase;
+    delete img.dataset.origin;
+    delete img.dataset.tried;
     img.src = src;
   }
 
@@ -3056,7 +3089,7 @@
   const localMedia = Object.create(null); /* relPath -> { url, file, folder, fileName, synced } */
   let siteDirHandle = null;               /* 連携中のサイトフォルダ（Chrome/Edgeのみ） */
 
-  const displaySrc = (src) => (localMedia[src] && localMedia[src].url) || src || "";
+  const displaySrc = (src) => (localMedia[src] && localMedia[src].url) || resolvedPaths[src] || src || "";
 
   function registerLocalMedia(file, folder) {
     const fileName = sanitizeFilename(file.name);
@@ -3462,6 +3495,7 @@
     }
     $("lightboxCaption").textContent = item.caption || "";
     $("lightboxCounter").textContent = `${gallery.index + 1} / ${gallery.items.length}`;
+    $("lightboxThumbCountLabel").textContent = `全${gallery.items.length}枚`;
     const multiple = gallery.items.length > 1;
     $("lightboxPrev").style.display = multiple ? "block" : "none";
     $("lightboxNext").style.display = multiple ? "block" : "none";
@@ -3522,21 +3556,35 @@
     const rel = siteData.movieSrc;
     if (!rel) {
       if (anniversaryVideo.getAttribute("src")) { anniversaryVideo.pause(); clearMediaSrc(anniversaryVideo); }
+      delete anniversaryVideo.dataset.origin;
+      delete anniversaryVideo.dataset.tried;
       showMoviePlaceholder("STATUS: NO REEL LOADED");
       return;
     }
     const src = displaySrc(rel);
     if (movieFailedSrc === src) { showMoviePlaceholder(`STATUS: FILE NOT FOUND (${rel})`); return; }
-    if (anniversaryVideo.getAttribute("src") !== src) anniversaryVideo.setAttribute("src", src);
+    if (anniversaryVideo.dataset.origin !== src) {
+      anniversaryVideo.dataset.origin = src;
+      anniversaryVideo.dataset.tried = "[]";
+      anniversaryVideo.setAttribute("src", src);
+    }
     anniversaryVideo.classList.remove("hidden");
     moviePlaceholder.classList.add("hidden");
     videoStatusLabel.textContent = `STATUS: REEL LOADED (${rel})`;
   }
 
   anniversaryVideo.addEventListener("error", () => {
-    const current = anniversaryVideo.getAttribute("src");
-    if (!current) return;
-    movieFailedSrc = current;
+    const origin = anniversaryVideo.dataset.origin;
+    if (!origin || !anniversaryVideo.getAttribute("src")) return;
+    const tried = JSON.parse(anniversaryVideo.dataset.tried || "[]");
+    const next = fallbackCandidates(origin).find((c) => !tried.includes(c));
+    if (next) {
+      tried.push(next);
+      anniversaryVideo.dataset.tried = JSON.stringify(tried);
+      anniversaryVideo.setAttribute("src", next);
+      return;
+    }
+    movieFailedSrc = origin;
     applyMovie();
   });
 
@@ -4164,9 +4212,11 @@
 
     ["lightboxImg", "lightboxVideo", "anniversaryVideo", "heroPhotoImg"].forEach((id) => {
       const el = q("#" + id);
-      if (el) { el.removeAttribute("src"); el.removeAttribute("data-fallback"); }
+      if (el) {
+        ["src", "data-fallback", "data-origin", "data-tried"].forEach((attr) => el.removeAttribute(attr));
+      }
     });
-    ["lightboxBadge", "lightboxEventTitle", "lightboxCounter", "lightboxCaption"].forEach((id) => { q("#" + id).textContent = ""; });
+    ["lightboxBadge", "lightboxEventTitle", "lightboxCounter", "lightboxCaption", "lightboxThumbCountLabel"].forEach((id) => { q("#" + id).textContent = ""; });
     q("#lightbox").classList.add("hidden");
     q("#lightbox").classList.remove("flex");
     q("#anniversaryVideo").classList.add("hidden");
